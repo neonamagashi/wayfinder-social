@@ -508,13 +508,113 @@ body.locked{overflow:hidden}
 .rules{margin:0;padding-left:18px;display:grid;gap:9px;font-size:14px;line-height:1.45}
 .rules b{font-weight:600}
 @media (max-width:860px){.nav button[data-v="bridge"]{display:none}}
+
+/* ---------- Batch 6: mini sidebar, dropdowns, chats, notes ---------- */
+.app{transition:grid-template-columns .2s ease}
+.mini-t{border:0;background:none;color:var(--muted);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-left:auto;flex:none;cursor:pointer}
+.mini-t:hover{background:var(--fill-2);color:var(--fg)}
+.mini-t svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-mini="on"] .app{grid-template-columns:78px minmax(0,1fr)}
+:root[data-mini="on"] .side .wordmark,:root[data-mini="on"] .nav .nl,:root[data-mini="on"] .side-foot{display:none}
+:root[data-mini="on"] .side .brand{flex-direction:column;gap:10px;padding:0 0 20px}
+:root[data-mini="on"] .mini-t{margin:0}
+:root[data-mini="on"] .mini-t svg{transform:scaleX(-1)}
+:root[data-mini="on"] .nav button{justify-content:center;position:relative;padding:10px 0}
+:root[data-mini="on"] .nav .badge{position:absolute;top:3px;right:8px;margin:0}
+.ping{display:inline-grid;place-items:center;background:var(--red);color:#fff;font-size:11px;font-weight:600;border-radius:999px;min-width:18px;height:18px;padding:0 5px;margin-left:8px;vertical-align:middle;font-family:var(--font);letter-spacing:0}
+.ping.dot{min-width:8px;width:8px;height:8px;padding:0}
+.dd{position:relative;display:inline-block}
+.dd-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);padding:6px;display:grid;gap:2px}
+.dd-menu.right{left:auto;right:0}
+.dd-menu .small{padding:6px 10px 4px}
+.dd-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--fg);padding:9px 10px;border-radius:10px;text-align:left;font-size:14px;cursor:pointer}
+.dd-row:hover{background:var(--fill-2)}
+.dd-row>span:nth-child(2){flex:1}
+.dd-row.danger{color:var(--red)}
+.dd-row .switch{pointer-events:none;transform:scale(.8);transform-origin:right center}
+.dd-sep{height:1px;background:var(--line);margin:4px 6px}
+.acct-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;margin-right:6px;vertical-align:-3px}
+.chat-sec{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:12px 10px 4px;display:flex;align-items:center;gap:8px}
+.chat-sec:first-child{padding-top:4px}
+.chat-sec button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0}
+.chat-row{position:relative;display:flex;align-items:center;border-radius:12px}
+.chat-row.team{background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:3px solid var(--accent)}
+.chat-row.team .av{border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.chat-row .chat-item{padding-right:38px}
+.chat-row .pin{font-size:11px;color:var(--accent);margin-left:4px}
+.chat-more{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1;opacity:.55}
+.chat-row:hover .chat-more,.chat-more[aria-expanded="true"]{opacity:1;background:var(--fill-2)}
+.chat-row .dd{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.chat-row .dd .chat-more{position:static;transform:none}
+.ch-tools{display:flex;gap:6px;align-items:center}
+.icon-btn{border:0;background:var(--fill-2);color:var(--fg);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1}
+.icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.bubble .att{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);color:var(--fg);font-size:13.5px;text-align:left;cursor:pointer;width:100%}
+.bubble.me .att{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:inherit}
+.bubble .att small{opacity:.7;margin-left:auto}
+.radio-list{display:grid;gap:6px}
+.radio-list label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.radio-list label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.rep{display:grid;gap:12px}
+.rep-ctx{border-left:3px solid var(--line);padding:4px 0 4px 12px;display:grid;gap:4px;font-size:14px}
+.rep-ctx .hit{background:color-mix(in srgb,var(--red) 16%,transparent);border-radius:6px;padding:2px 6px;margin-left:-6px}
+.strikes{display:flex;gap:4px}
+.strikes i{width:22px;height:6px;border-radius:3px;background:var(--fill-2)}
+.strikes i.on{background:var(--red)}
+.policy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.policy div{background:var(--fill-2);border-radius:12px;padding:12px;display:grid;gap:4px}
+.policy b{font-size:14px}
+.h-link{font-family:var(--font);font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:12px;vertical-align:middle;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;cursor:not-allowed;text-decoration:none;white-space:nowrap}
+.note-card{position:relative;transition:box-shadow .15s}
+.note-card[data-c]{border-top:3px solid var(--nc)}
+.note-card.drag,.drop.drag{box-shadow:0 0 0 2px var(--accent)}
+.note-tags{display:flex;gap:6px;flex-wrap:wrap}
+.note-tags .tag{cursor:pointer}
+.pinbtn{border:0;background:none;cursor:pointer;color:var(--faint);font-size:16px;padding:0 2px}
+.pinbtn[aria-pressed="true"]{color:var(--amber)}
+.files{display:grid;gap:4px}
+.file{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 8px;border-radius:8px;background:var(--fill-2)}
+.file span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file button{border:0;background:none;color:var(--muted);cursor:pointer}
+.drop{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:12px;font-size:13.5px;color:var(--muted);cursor:pointer;text-align:center}
+.drop u{color:var(--accent);text-decoration:none;font-weight:600}
+.notes.compact{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius,18px);overflow:hidden}
+.nrow{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:0}
+.nrow .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow .sw{width:8px;height:8px;border-radius:50%;background:var(--nc,var(--fill-2));display:inline-block;margin-right:8px}
+.colors{display:flex;gap:6px}
+.colors button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.colors button[aria-pressed="true"]{border-color:var(--fg)}
+.chmatrix{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);align-items:center;gap:8px 6px}
+.chmatrix .hd{font-size:12px;color:var(--muted);text-align:center}
+.chmatrix .ev{padding:8px 0;border-top:1px solid var(--line)}
+.chmatrix .ev b{font-weight:500;font-size:14.5px}
+.chmatrix .c{display:grid;place-items:center;border-top:1px solid var(--line);align-self:stretch}
+.chk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;color:transparent;font-size:13px}
+.chk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.chk:disabled{opacity:.35;cursor:not-allowed}
+@media (max-width:860px){
+  .side,:root[data-glass="on"] .side{background:color-mix(in srgb,var(--card) 96%,transparent);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(0,0,0,.45)}
+  .nav button{color:color-mix(in srgb,var(--fg) 78%,transparent)}
+  :root[data-mini="on"] .app{grid-template-columns:minmax(0,1fr)}
+  :root[data-mini="on"] .nav .nl{display:inline}
+  :root[data-mini="on"] .nav button{padding:6px 2px}
+  :root[data-mini="on"] .nav .badge{right:auto;left:calc(50% + 6px);top:2px}
+  .mini-t{display:none}
+  .policy{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nrow{grid-template-columns:auto minmax(0,1fr) auto}
+  .nrow .hide-m{display:none}
+  .dd-menu{min-width:210px}
+}
 </style>
 <style id="accents"></style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand" aria-label="Wayfinder Social"><svg class="mark" viewBox="0 0 260 260" aria-hidden="true"><defs><linearGradient id="wfbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15284A"/><stop offset="1" stop-color="#081020"/></linearGradient><radialGradient id="wfhalo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="wfgold" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#F4C966"/><stop offset="1" stop-color="#C98F2E"/></radialGradient></defs><rect width="260" height="260" rx="58" fill="url(#wfbg)"/><path d="M117 39A92 92 0 1 0 143 39" fill="none" stroke="rgba(201,211,227,.3)" stroke-width="2"/><path d="M147.9 39.8L147.0 44.7M165.2 45.0L163.3 49.6M181.1 53.5L178.3 57.7M195.1 64.9L189.4 70.6M206.5 78.9L202.3 81.7M215.0 94.8L210.4 96.7M220.2 112.1L215.3 113.0M222.0 130.0L214.0 130.0M220.2 147.9L215.3 147.0M215.0 165.2L210.4 163.3M206.5 181.1L202.3 178.3M195.1 195.1L189.4 189.4M181.1 206.5L178.3 202.3M165.2 215.0L163.3 210.4M147.9 220.2L147.0 215.3M130.0 222.0L130.0 214.0M112.1 220.2L113.0 215.3M94.8 215.0L96.7 210.4M78.9 206.5L81.7 202.3M64.9 195.1L70.6 189.4M53.5 181.1L57.7 178.3M45.0 165.2L49.6 163.3M39.8 147.9L44.7 147.0M38.0 130.0L46.0 130.0M39.8 112.1L44.7 113.0M45.0 94.8L49.6 96.7M53.5 78.9L57.7 81.7M64.9 64.9L70.6 70.6M78.9 53.5L81.7 57.7M94.8 45.0L96.7 49.6M112.1 39.8L113.0 44.7" stroke="#C9D3E3" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M64 108L96 176L130 124L164 176L196 108" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#F4F1EA"><circle cx="64" cy="108" r="7"/><circle cx="96" cy="176" r="7"/><circle cx="164" cy="176" r="7"/><circle cx="196" cy="108" r="7"/></g><circle cx="130" cy="124" r="26" fill="url(#wfhalo)"/><circle cx="130" cy="124" r="10" fill="url(#wfgold)"/><path d="M130 113V66" stroke="#F1C35E" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/><circle cx="130" cy="40" r="30" fill="url(#wfhalo)"/><path d="M130 22L135 35L148 40L135 45L130 58L125 45L112 40L125 35Z" fill="url(#wfgold)"/></svg><div class="wordmark"><b>W<span class="lit">A</span>YF<span class="lit">I</span>NDER</b><small>SOCIAL</small></div></div>
+    <div class="brand" aria-label="Wayfinder Social"><svg class="mark" viewBox="0 0 260 260" aria-hidden="true"><defs><linearGradient id="wfbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15284A"/><stop offset="1" stop-color="#081020"/></linearGradient><radialGradient id="wfhalo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="wfgold" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#F4C966"/><stop offset="1" stop-color="#C98F2E"/></radialGradient></defs><rect width="260" height="260" rx="58" fill="url(#wfbg)"/><path d="M117 39A92 92 0 1 0 143 39" fill="none" stroke="rgba(201,211,227,.3)" stroke-width="2"/><path d="M147.9 39.8L147.0 44.7M165.2 45.0L163.3 49.6M181.1 53.5L178.3 57.7M195.1 64.9L189.4 70.6M206.5 78.9L202.3 81.7M215.0 94.8L210.4 96.7M220.2 112.1L215.3 113.0M222.0 130.0L214.0 130.0M220.2 147.9L215.3 147.0M215.0 165.2L210.4 163.3M206.5 181.1L202.3 178.3M195.1 195.1L189.4 189.4M181.1 206.5L178.3 202.3M165.2 215.0L163.3 210.4M147.9 220.2L147.0 215.3M130.0 222.0L130.0 214.0M112.1 220.2L113.0 215.3M94.8 215.0L96.7 210.4M78.9 206.5L81.7 202.3M64.9 195.1L70.6 189.4M53.5 181.1L57.7 178.3M45.0 165.2L49.6 163.3M39.8 147.9L44.7 147.0M38.0 130.0L46.0 130.0M39.8 112.1L44.7 113.0M45.0 94.8L49.6 96.7M53.5 78.9L57.7 81.7M64.9 64.9L70.6 70.6M78.9 53.5L81.7 57.7M94.8 45.0L96.7 49.6M112.1 39.8L113.0 44.7" stroke="#C9D3E3" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M64 108L96 176L130 124L164 176L196 108" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#F4F1EA"><circle cx="64" cy="108" r="7"/><circle cx="96" cy="176" r="7"/><circle cx="164" cy="176" r="7"/><circle cx="196" cy="108" r="7"/></g><circle cx="130" cy="124" r="26" fill="url(#wfhalo)"/><circle cx="130" cy="124" r="10" fill="url(#wfgold)"/><path d="M130 113V66" stroke="#F1C35E" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/><circle cx="130" cy="40" r="30" fill="url(#wfhalo)"/><path d="M130 22L135 35L148 40L135 45L130 58L125 45L112 40L125 35Z" fill="url(#wfgold)"/></svg><div class="wordmark"><b>W<span class="lit">A</span>YF<span class="lit">I</span>NDER</b><small>SOCIAL</small></div><button class="mini-t" data-a="mini" id="miniT" aria-label="Collapse menu" title="Collapse menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/><path d="M20 4v16"/></svg></button></div>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
@@ -667,7 +767,7 @@ const state = {
     tt:{connected:false, handle:'', auto:false, req:'Video posts only', soon:true}
   },
   cadence:{on:true, gap:3, shuffle:0, blackout:[], pf:{}},
-  settings:{undo:60, approval:true, guard:'standard', hashtags:5, xStripLinks:true, utm:true, metric:'reach', digest:'weekly', notifyApproval:true, notifyFail:true, notifyXCap:true, smart:'suggest'},
+  settings:{undo:60, notify:{approval:{app:true, email:false, push:true}, fail:{app:true, email:true, push:true}, xcap:{app:true, email:true, push:false}, report:{app:true, email:true, push:true}, digest:{app:false, email:true, push:false}}, approval:true, guard:'standard', hashtags:5, xStripLinks:true, utm:true, metric:'reach', digest:'weekly', notifyApproval:true, notifyFail:true, notifyXCap:true, smart:'suggest'},
   cal:{view:'week', offset:0, hide:new Set(), status:'all', slots:true, colorBy:'platform', edit:null},
   res:{view:'timeline', metric:'reach', range:'quarter', offset:0, gran:'auto', hide:new Set(), compare:false, sel:null, sort:'reach', more:false, trend:true, smartPf:'fb'},
   practice:false,
@@ -843,6 +943,7 @@ function applyTheme(){
   try { localStorage.setItem('wf-ui', JSON.stringify(u)); } catch (e) {}
   const t = u.theme === 'auto' ? (darkMQ.matches ? 'night' : 'chart') : u.theme;
   r.setAttribute('data-theme', t);
+  r.setAttribute('data-mini', u.mini ? 'on' : 'off');
   r.setAttribute('data-scheme', t === 'dark' || t === 'black' || t === 'night' ? 'dark' : 'light');
   r.setAttribute('data-brand', t === 'night' || t === 'chart' ? 'on' : 'off');
   r.setAttribute('data-accent', u.accent);
@@ -877,9 +978,9 @@ const NAV = [['home','Home'],['chats','Chats'],['studio','Studio'],['calendar','
 function renderNav(){
   const n = state.posts.filter(p => p.status === 'approval').length;
   const nav = navFor(), cu = chatUnread();
-  $('#nav').innerHTML = NAV.filter(([k]) => nav.includes(k)).map(([k, label]) => `<button data-a="go" data-v="${k}" ${state.view === k ? 'aria-current="page"' : ''}>${k === 'perennial' ? '<i class="pmark" aria-hidden="true"></i>' : `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`}${label}${k === 'home' && n && role() !== 'viewer' ? `<span class="badge">${n}</span>` : k === 'chats' && cu ? `<span class="badge">${cu}</span>` : ''}</button>`).join('');
+  $('#nav').innerHTML = NAV.filter(([k]) => nav.includes(k)).map(([k, label]) => `<button data-a="go" data-v="${k}" title="${label}${k === 'home' && n && role() !== 'viewer' ? ` · ${n} draft${n > 1 ? 's' : ''} waiting for your approval` : k === 'bridge' && openReports() ? ` · ${openReports()} open report${openReports() > 1 ? 's' : ''}` : ''}" ${state.view === k ? 'aria-current="page"' : ''}>${k === 'perennial' ? '<i class="pmark" aria-hidden="true"></i>' : `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`}<span class="nl">${label}</span>${k === 'home' && n && role() !== 'viewer' ? `<span class="badge">${n}</span>` : k === 'bridge' && openReports() ? `<span class="badge">${openReports()}</span>` : k === 'chats' && cu ? `<span class="badge">${cu}</span>` : ''}</button>`).join('');
   $('#mchatSlot').innerHTML = nav.includes('chats') ? `<button class="mchat" data-a="go" data-v="chats" aria-label="Chats${cu ? ', ' + cu + ' unread' : ''}"><svg viewBox="0 0 24 24">${ICON.chats}</svg>${cu ? `<span class="n">${cu}</span>` : ''}</button>` : '';
-  if (nav.includes('bridge')) $('#mchatSlot').innerHTML += `<button class="mchat" data-a="go" data-v="bridge" aria-label="Bridge" style="margin-left:8px"><svg viewBox="0 0 24 24">${ICON.bridge}</svg></button>`;
+  if (nav.includes('bridge')) $('#mchatSlot').innerHTML += `<button class="mchat" data-a="go" data-v="bridge" aria-label="Bridge" style="margin-left:8px"><svg viewBox="0 0 24 24">${ICON.bridge}</svg>${openReports() ? `<span class="n">${openReports()}</span>` : ''}</button>`;
   $('#sideFoot').innerHTML = `<span class="tag amber">Sample data</span><span>${esc(state.brand.name)} · ${role() === 'owner' ? cap(state.plan) + ' plan' : ROLE_NAME[role()]}</span>`;
 }
 const mono = k => `<span class="mono" title="${PLATFORMS[k].name}">${PLATFORMS[k].mono}</span>`;
@@ -1209,9 +1310,9 @@ VIEWS.home = () => {
       ${tops.length ? `<div class="tops">${tops.map((p, i) => `<button class="top" data-a="open" data-id="${p.id}"><div class="hero">${photoHTML(p.photo)}</div><div class="tb"><span class="rank">#${i + 1} · ${shortDate(p.when)}</span><span class="clamp">${esc(p.text)}</span><span class="st"><span><b>${fmt(postTotal(p, 'reach'))}</b> reach</span><span><b>${fmt(postTotal(p, 'engagements'))}</b> engagements</span><span><b>${postRate(p).toFixed(1)}%</b> rate</span></span>${monos(p.pf)}</div></button>`).join('')}</div>` : '<div class="empty">No posts in this period yet.</div>'}
     </div>
     <div class="grid g2">
-      <div class="card"><div class="card-h"><h2>Coming up</h2><button class="btn link" data-a="go" data-v="calendar">Calendar ›</button></div>
-        ${appr ? `<p class="small" style="margin-bottom:6px;color:var(--amber)">${appr} draft${appr > 1 ? 's' : ''} need${appr > 1 ? '' : 's'} your approval.</p>` : ''}
-        <div class="divide">${upcoming.map(p => `<div class="up"><time>${when(p.when).replace(/ \d.*/, '')}<span>${clock(p.when)}</span></time><button class="body" data-a="open" data-id="${p.id}" style="border:0;background:none;text-align:left;padding:0"><span class="clamp">${esc(p.text)}</span><span class="row" style="gap:6px;margin-top:4px">${monos(p.pf)}${p.status === 'approval' ? '<span class="status" style="color:var(--amber)">Needs approval</span>' : p.status === 'sending' ? '<span class="status">Sending…</span>' : ''}</span></button>${p.status === 'approval' ? `<button class="btn sm primary" data-a="approve" data-id="${p.id}">Approve</button>` : p.status === 'scheduled' ? `<button class="btn sm" data-a="sendnow" data-id="${p.id}">Send now</button>` : ''}</div>`).join('') || '<div class="empty">Nothing scheduled.</div>'}</div>
+      <div class="card"><div class="card-h"><h2>Coming up${appr && role() !== 'viewer' ? `<span class="ping" title="${appr} waiting for approval">${appr}</span>` : ''}</h2><button class="btn link" data-a="go" data-v="calendar">Calendar ›</button></div>
+        ${appr && role() !== 'viewer' ? `<div class="spread" style="margin-bottom:6px"><p class="small" style="color:var(--amber)">${appr} draft${appr > 1 ? 's' : ''} need${appr > 1 ? '' : 's'} your approval. This is the red ${appr} on Home.</p><button class="btn sm" data-a="open" data-id="${state.posts.find(p => p.status === 'approval').id}">Review</button></div>` : ''}
+        <div class="divide">${upcoming.map(p => `<div class="up"><time>${when(p.when).replace(/ \d.*/, '')}<span>${clock(p.when)}</span></time><button class="body" data-a="open" data-id="${p.id}" style="border:0;background:none;text-align:left;padding:0"><span class="clamp">${esc(p.text)}</span><span class="row" style="gap:6px;margin-top:4px">${monos(p.pf)}${p.status === 'approval' ? '<span class="status" style="color:var(--amber)"><span class="ping dot" style="margin:0 6px 0 0"></span>Needs approval</span>' : p.status === 'sending' ? '<span class="status">Sending…</span>' : ''}</span></button>${p.status === 'approval' ? `<button class="btn sm primary" data-a="approve" data-id="${p.id}">Approve</button>` : p.status === 'scheduled' ? `<button class="btn sm" data-a="sendnow" data-id="${p.id}">Send now</button>` : ''}</div>`).join('') || '<div class="empty">Nothing scheduled.</div>'}</div>
       </div>
       <div class="card"><div class="card-h"><h2>Helm</h2><div class="row"><span class="small">${state.cadence.on ? `Underway · about ${weeklyCount()} posts a week` : 'Anchored'}</span>${sw(state.cadence.on, 'cad-on', 'aria-label="Underway"')}</div></div>
         <div class="divide">${activePf().map(k => `<div class="spread" style="padding:8px 0;flex-wrap:wrap"><span class="row" style="gap:10px">${mono(k)}${PLATFORMS[k].name}</span><span class="small">${cadText(k)}</span></div>`).join('') || '<p class="small">No platforms on.</p>'}</div>
@@ -1378,9 +1479,8 @@ VIEWS.calendar = () => {
   }
   const n = {posted:posts.filter(p => p.status === 'posted').length, up:posts.filter(p => p.status === 'scheduled' || p.status === 'sending').length, ap:posts.filter(p => p.status === 'approval').length};
   return head('Calendar', 'Posts, open Helm slots, events from linked calendars and Perennial notes, all in one place. Tap a day to open it.', seg([['week','Week'],['month','Month'],['list','List']], c.view, 'cal-view')) +
-  `<div class="toolbar"><div class="row" style="gap:6px"><button class="btn" data-a="cal-step" data-d="-1" aria-label="Previous">‹</button><b class="num" style="min-width:150px;text-align:center">${esc(label)}</b><button class="btn" data-a="cal-step" data-d="1" aria-label="Next">›</button>${c.offset ? `<button class="btn link" data-a="cal-step" data-d="0">Today</button>` : ''}</div>
+  `<div class="toolbar"><div class="row" style="gap:6px"><button class="btn" data-a="cal-step" data-d="-1" aria-label="Previous">‹</button><b class="num" style="min-width:150px;text-align:center">${esc(label)}</b><button class="btn" data-a="cal-step" data-d="1" aria-label="Next">›</button>${c.offset ? `<button class="btn link" data-a="cal-step" data-d="0">Today</button>` : ''}${acctDD('cal', shown, c.hide, 'cal-pf')}</div>
     <span class="small">${n.posted} posted · ${n.up} upcoming · ${n.ap} need approval${sl.length ? ` · ${sl.length} open slots` : ''}</span></div>
-  <div class="toolbar"><div class="row" style="gap:6px">${shown.map(k => `<button class="chip" data-a="cal-pf" data-k="${k}" aria-pressed="${!c.hide.has(k)}">${mono(k)}${PLATFORMS[k].name}</button>`).join('')}</div></div>
   <div class="toolbar">
     ${seg([['all','All'],['scheduled','Scheduled'],['approval','Needs approval'],['posted','Posted']], c.status, 'cal-status')}
     <span class="row small" style="gap:8px">Color by ${seg([['platform','Platform'],['status','Status']], c.colorBy, 'cal-color')}</span>
@@ -1532,8 +1632,8 @@ VIEWS.results = () => {
   `<div class="toolbar">${seg([['timeline','Timeline'],['top','Top posts'],['comments','Comments'],['times','Best times']], r.view, 'res-view', viewLocks)}
     ${seg([['month','Month'],['quarter','Quarter'],['year','Year'],['all','All time']], r.range, 'res-range', rangeLocks)}
     ${r.range !== 'all' ? `<div class="row" style="gap:6px"><button class="btn sm" data-a="res-step" data-d="-1" ${canPrev ? '' : 'disabled'} aria-label="Previous period">‹</button><b class="num" style="min-width:110px;text-align:center">${esc(per.label)}</b><button class="btn sm" data-a="res-step" data-d="1" ${canNext ? '' : 'disabled'} aria-label="Next period">›</button></div>` : ''}
+    ${acctDD('res', PF_KEYS.filter(k => k !== 'tt'), r.hide, 'res-pf', true)}
   </div>
-  <div class="toolbar"><div class="row" style="gap:6px">${PF_KEYS.filter(k => k !== 'tt').map(k => `<button class="chip" data-a="res-pf" data-k="${k}" aria-pressed="${!r.hide.has(k)}">${mono(k)}${PLATFORMS[k].name}</button>`).join('')}</div></div>
   <div class="grid g3 stats" style="margin-bottom:var(--gap)">${['reach','engagements','rate','clicks','followers','impressions'].map(kpi).join('')}</div>
   ${per.empty ? `<div class="card"><div class="empty">No data for ${esc(per.label)} yet.</div></div>` : r.view === 'timeline' ? timelineHTML(per, inRange, pfs) : r.view === 'top' ? topHTML(inRange, pfs) : r.view === 'comments' ? commentsHTML(inRange, pfs) : timesHTML(inRange, pfs)}`;
 };
@@ -1631,17 +1731,34 @@ function wireChart(){
 
 /* ---------- Perennial ---------- */
 const PRACTICE_NAME = {contractor:'Ridgeline Exteriors', restaurant:'Maple Street Kitchen', salon:'Studio Bloom', retail:'Northline Apparel', maker:'Little Hive Goods', fitness:'Ironwood Fitness', realestate:'Hearth & Key Realty', auto:'Precision Auto Care', pro:'Clearview Accounting', pets:'Happy Tails Grooming', health:'Brightside Dental', custom:'Your Business'};
+const NOTE_COLORS = [['', 'None'], ['#5B8DEF', 'Blue'], ['#3FB984', 'Green'], ['#E5A93B', 'Amber'], ['#E0645C', 'Red'], ['#A37BE8', 'Purple']];
+const fileSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const FILE_CAP = 25 * 1048576;
+function noteActions(n){
+  return `<button class="btn sm" data-a="note-post" data-id="${n.id}">Turn into post</button><button class="btn sm" data-a="note-share" data-id="${n.id}">Share</button><button class="btn sm" data-a="note-edit" data-id="${n.id}">Tags & color</button><label class="btn sm" style="cursor:pointer">Attach<input type="file" multiple hidden data-attach="${n.id}"></label>${n.date ? `<button class="btn sm" data-a="day" data-t="${midnight(n.date)}">Open day</button>` : ''}<button class="btn link danger" data-a="note-rm" data-id="${n.id}">Delete</button>`;
+}
+const noteFiles = n => (n.files || []).length ? `<div class="files">${n.files.map((f, i) => `<div class="file">📎<span>${esc(f.name)}</span><small>${fileSize(f.size)}</small><button data-a="file-rm" data-id="${n.id}" data-k="${i}" aria-label="Remove ${esc(f.name)}">✕</button></div>`).join('')}</div>` : '';
+const noteTags = n => (n.tags || []).length ? `<div class="note-tags">${n.tags.map(t => `<span class="tag" data-a="note-tag" data-k="${esc(t)}">#${esc(t)}</span>`).join('')}</div>` : '';
 VIEWS.perennial = () => {
-  const q = (state.noteQ || '').toLowerCase(), list = notesVisible().filter(n => !q || (n.title + ' ' + n.body).toLowerCase().includes(q)).sort((a, b) => b.updated - a.updated);
-  const g = state.integrations;
-  return head('Perennial', g.perScope === 'all' ? 'All your Perennial notes. Notes with a date show on your calendar.' : 'Notes from your Wayfinder folder in Perennial. Other notes stay private to Perennial.', `<div class="row"><span class="tag ${g.perennial && g.perSync ? 'green' : ''}">${g.perennial && g.perSync ? 'Synced' : 'Not syncing'}</span><button class="btn sm" data-a="int-on" data-k="perennial">Sync options</button></div>`) +
+  const F = state.noteF, q = (state.noteQ || '').toLowerCase(), g = state.integrations, compact = state.ui.noteView === 'compact';
+  const vis = notesVisible(), tags = [...new Set(vis.flatMap(n => n.tags || []))].sort();
+  const list = vis.filter(n => (!q || (n.title + ' ' + n.body + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(q)) && (F.filter !== 'pinned' || n.pinned) && (F.filter !== 'dated' || n.date) && (F.filter !== 'files' || (n.files || []).length) && (!F.tag || (n.tags || []).includes(F.tag)))
+    .sort((a, b) => (!!b.pinned - !!a.pinned) || (F.sort === 'title' ? a.title.localeCompare(b.title) : F.sort === 'date' ? (a.date || 9e15) - (b.date || 9e15) : b.updated - a.updated));
+  const title = `Perennial<a class="h-link" aria-disabled="true" title="The Perennial website is coming soon">perennial site ↗ · soon</a>`;
+  return head(title, g.perScope === 'all' ? 'All your Perennial notes. Notes with a date show on your calendar.' : 'Notes from your Wayfinder folder in Perennial. Other notes stay private to Perennial.', `<div class="row"><span class="tag ${g.perennial && g.perSync ? 'green' : ''}">${g.perennial && g.perSync ? 'Synced' : 'Not syncing'}</span><button class="btn sm" data-a="int-on" data-k="perennial">Sync options</button></div>`) +
   (!g.perennial || !g.perSync ? `<div class="card"><div class="empty">Turn on sync to see Perennial notes here.<br><br><button class="btn primary" data-a="int-on" data-k="perennial">Sync options</button></div></div>` :
   `<div class="card" style="margin-bottom:var(--gap)"><div class="grid g2" style="gap:12px">
-      <div class="grid" style="gap:10px"><input class="input" id="pnTitle" placeholder="New note title" aria-label="Note title"><textarea class="input" id="pnBody" rows="3" placeholder="Jot an idea, a quote, a to-do…" aria-label="Note"></textarea></div>
-      <div class="grid" style="gap:10px;align-content:start"><label class="field">Show on calendar (optional)<input class="input" type="date" id="pnDate"></label><div class="row" style="justify-content:flex-end"><button class="btn primary" data-a="pn-save">Save note</button></div></div>
+      <div class="grid" style="gap:10px"><input class="input" id="pnTitle" placeholder="New note title" aria-label="Note title"><textarea class="input" id="pnBody" rows="3" placeholder="Jot an idea, a quote, a to-do…" aria-label="Note"></textarea><input class="input" id="pnTags" placeholder="Tags, separated by commas (promo, ideas)" aria-label="Tags"></div>
+      <div class="grid" style="gap:10px;align-content:start"><label class="field">Show on calendar (optional)<input class="input" type="date" id="pnDate"></label>
+        <label class="drop" data-drop="new">📎 Drop files here or <u>browse</u><input type="file" multiple hidden data-attach="new"></label>
+        ${state.pnFiles.length ? `<div class="files">${state.pnFiles.map((f, i) => `<div class="file">📎<span>${esc(f.name)}</span><small>${fileSize(f.size)}</small><button data-a="file-rm" data-id="new" data-k="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>` : `<span class="small">Up to 25 MB per file. Photos, PDFs, docs and audio all work.</span>`}
+        <div class="row" style="justify-content:flex-end"><button class="btn primary" data-a="pn-save">Save note</button></div></div>
     </div></div>
-    <div class="toolbar"><input class="input" id="noteQ" placeholder="Search notes" value="${esc(state.noteQ || '')}" style="max-width:320px" aria-label="Search notes"><span class="small">${list.length} note${list.length === 1 ? '' : 's'}</span></div>
-    <div class="notes">${list.map(n => `<div class="card note-card"><div class="spread"><b>${esc(n.title)}</b>${n.date ? `<span class="tag blue">${shortDate(n.date)}</span>` : ''}</div><p>${esc(n.body)}</p><span class="small">Edited ${when(n.updated)}</span><div class="row"><button class="btn sm" data-a="note-post" data-id="${n.id}">Turn into post</button>${n.date ? `<button class="btn sm" data-a="day" data-t="${midnight(n.date)}">Open day</button>` : ''}<button class="btn link danger" data-a="note-rm" data-id="${n.id}">Delete</button></div></div>`).join('') || '<div class="empty">No notes match.</div>'}</div>`);
+    <div class="toolbar"><div class="row" style="gap:8px;flex:1"><input class="input" id="noteQ" placeholder="Search notes and tags" value="${esc(state.noteQ || '')}" style="max-width:260px" aria-label="Search notes">${seg([['all', 'All'], ['pinned', 'Pinned'], ['dated', 'Dated'], ['files', 'With files']], F.filter, 'note-filter')}${sel([['updated', 'Recently edited'], ['date', 'Calendar date'], ['title', 'A to Z']], F.sort, 'id="noteSort" aria-label="Sort notes" style="width:auto"')}</div>
+      <div class="row" style="gap:8px"><span class="small">${list.length} note${list.length === 1 ? '' : 's'}</span>${seg([['card', 'Cards'], ['compact', 'Compact']], compact ? 'compact' : 'card', 'note-view')}</div></div>
+    ${tags.length ? `<div class="row" style="gap:6px;margin:-6px 0 14px"><span class="small">Tags</span>${tags.map(t => `<button class="chip" data-a="note-tag" data-k="${esc(t)}" aria-pressed="${F.tag === t}">#${esc(t)}</button>`).join('')}</div>` : ''}
+    ${compact ? `<div class="notes compact">${list.map(n => `<div class="nrow" data-drop="${n.id}" style="${n.color ? '--nc:' + n.color : ''}"><button class="pinbtn" data-a="note-pin" data-id="${n.id}" aria-pressed="${!!n.pinned}" aria-label="Pin">${n.pinned ? '★' : '☆'}</button><span class="t"><span class="sw"></span><b style="font-weight:600">${esc(n.title)}</b> <span class="small">${esc(n.body.slice(0, 60))}</span></span><span class="hide-m">${noteTags(n)}</span><span class="small hide-m">${n.date ? shortDate(n.date) : ''}${(n.files || []).length ? ` · 📎${n.files.length}` : ''}</span><span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-a="note-share" data-id="${n.id}">Share</button><button class="btn sm" data-a="note-post" data-id="${n.id}">Post</button></span></div>`).join('') || '<div class="empty">No notes match.</div>'}</div>`
+    : `<div class="notes">${list.map(n => `<div class="card note-card" data-drop="${n.id}" ${n.color ? `data-c style="--nc:${n.color}"` : ''}><div class="spread"><b>${esc(n.title)}</b><span class="row" style="gap:6px">${n.date ? `<span class="tag blue">${shortDate(n.date)}</span>` : ''}<button class="pinbtn" data-a="note-pin" data-id="${n.id}" aria-pressed="${!!n.pinned}" aria-label="${n.pinned ? 'Unpin' : 'Pin'}" title="${n.pinned ? 'Unpin' : 'Pin to top'}">${n.pinned ? '★' : '☆'}</button></span></div><p>${esc(n.body)}</p>${noteTags(n)}${noteFiles(n)}<span class="small">Edited ${when(n.updated)}${n.shared ? ` · Shared with ${n.shared}` : ''} · drop files to attach</span><div class="row">${noteActions(n)}</div></div>`).join('') || '<div class="empty">No notes match.</div>'}</div>`}`);
 };
 
 /* ---------- Settings ---------- */
@@ -1657,7 +1774,7 @@ VIEWS.settings = () => {
   const inc = need => hasPlan(need) ? '<span class="tag green">Included</span>' : lockTag(need);
   if (role() !== 'owner') return head('Settings', 'Your appearance and notifications. The owner manages everything else.', `<button class="btn" data-a="signout">Sign out</button>`) + `<div class="grid g2">
     <div class="card"><h2 style="margin-bottom:14px">Appearance</h2><div class="divide">${row('Theme', '', sel(THEMES, u.theme, 'data-set="theme-pick" style="width:auto"'))}${row('Density', '', seg([['comfortable','Comfortable'],['compact','Compact']], u.density, 'ui-density'))}</div></div>
-    <div class="card"><h2 style="margin-bottom:14px">Notifications</h2><div class="divide">${row('A draft needs approval', '', sw(s.notifyApproval, 'set-n1'))}${row('A post failed to send', '', sw(s.notifyFail, 'set-n2'))}</div></div></div>`;
+    ${notifyCard()}</div>`;
   return head('Settings', `Signed in${state.auth.via ? ' with ' + (state.auth.via === 'email' ? 'email' : state.auth.via) : ''} as ${esc(state.auth.email || state.team[0].email)}.`, `<button class="btn" data-a="signout">Sign out</button>`) +
   `<div class="grid g2">
     <div class="card" style="grid-column:1/-1"><h2 style="margin-bottom:14px">Appearance</h2><div class="divide">
@@ -1671,7 +1788,7 @@ VIEWS.settings = () => {
       ${row('Density', 'Compact fits more on screen.', seg([['comfortable','Comfortable'],['compact','Compact']], u.density, 'ui-density'))}
     </div></div>
     <div class="card"><h2 style="margin-bottom:14px">Posting</h2><div class="divide">
-      ${row('Undo window' + info('After you hit Post, a countdown appears with Undo and Edit. Nothing goes out until it ends.'), 'Every post waits this long before it goes out.', seg([[10,'10s test'],[30,'30s'],[60,'1 min'],[120,'2 min']], s.undo, 'undo-len'))}
+      ${row('Undo window' + info('After you hit Post, a countdown appears with Undo and Edit. Nothing goes out until it ends. Helm auto-posts use the same window.'), 'Starts at 1 minute. Stretch it to 3 or 5 if you like a longer look.', seg([[60,'1 min'],[180,'3 min'],[300,'5 min']], s.undo, 'undo-len'))}
       ${row('Writing model' + info('Standard writes fast and covers most posts. Business adds an advanced writer for longer, more polished posts.'), '', `<span class="small">${hasPlan('business') ? 'Advanced' : 'Standard'}</span>`)}
       ${row('Smart Auto-Post' + info('Learns which days and times each kind of post does best on each platform from your own results. Until you have enough posts, it starts from common best times.'), ({off:'Off. Helm picks random times inside your posting windows.', suggest:'Studio offers a Smart time. Take it or pick your own.', auto:'Studio offers a Smart time, and Helm also moves its own posts into the best windows.'})[s.smart], hasPlan('pro') ? seg([['off','Off'],['suggest','Suggest'],['auto','Auto']], s.smart, 'set-smart') : lockTag('pro'))}
       ${row('Approve Helm drafts', s.approval ? 'You approve each AI draft before it’s scheduled.' : 'AI drafts are scheduled on their own.', sw(s.approval, 'set-approval'))}
@@ -1689,11 +1806,7 @@ VIEWS.settings = () => {
       ${row('CSV export and monthly PDF', '', inc('business'))}
     </div></div>
     ${teamCard()}
-    <div class="card"><h2 style="margin-bottom:14px">Notifications</h2><div class="divide">
-      ${row('A draft needs approval', '', sw(s.notifyApproval, 'set-n1'))}
-      ${row('A post failed to send', '', sw(s.notifyFail, 'set-n2'))}
-      ${row('X charges reach 80% of your limit', '', sw(s.notifyXCap, 'set-n3'))}
-    </div></div>
+    ${notifyCard()}
   </div>
   <div class="card" style="margin-top:var(--gap)"><div class="card-h"><div><h2>Plan</h2><p class="small" style="margin-top:4px">Demo only: pick a plan to preview what each tier unlocks.</p></div></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${tiers.map(([n, pr, f]) => `<button class="tier ${state.plan === n ? 'on' : ''}" data-a="plan" data-v="${n}"><h3>${cap(n)}${state.plan === n ? ' · current' : ''}</h3><div class="price num">${pr}<span class="small"> / month</span></div><ul>${f.map(x => `<li>${x}</li>`).join('')}</ul></button>`).join('')}</div>
@@ -1753,20 +1866,52 @@ const chatName = c => c.group ? c.name : (member(c.members.find(id => id !== me(
 const unreadFor = c => (c.unread && c.unread[me().id]) || 0;
 const chatUnread = () => hasTeam() ? myChats().reduce((s, c) => s + unreadFor(c), 0) : 0;
 const CHAT_ICON = '<path d="M4 5.5h16v10.5H9l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>';
+const PROFANE = /\b(f+u+c+k+\w*|sh[i1]t\w*|bitch\w*|asshole\w*|bastard\w*|dick\w*|cunt\w*|damn\w*|crap\w*|piss\w*)\b/gi;
+const cleanText = t => state.chatSet.filter === 'off' ? t : t.replace(PROFANE, w => w[0] + '•'.repeat(w.length - 1));
+const chatFlag = (c, f) => !!(c[f] && c[f][me().id]);
+function chatMenu(c, where){
+  const key = 'chat:' + where + ':' + c.id, open = state.dd === key, owner = role() === 'owner';
+  const others = c.members.filter(x => x !== me().id);
+  return `<div class="dd"><button class="${where === 'h' ? 'icon-btn' : 'chat-more'}" data-a="dd" data-k="${key}" aria-expanded="${open}" aria-label="Chat options" title="Chat options">⋯</button>${open ? `<div class="dd-menu right" role="menu">
+    <button class="dd-row" data-a="chat-pin" data-id="${c.id}"><span>📌</span><span>${chatFlag(c, 'pin') ? 'Unpin' : 'Pin to top'}</span></button>
+    <button class="dd-row" data-a="chat-arch" data-id="${c.id}"><span>🗄</span><span>${chatFlag(c, 'arch') ? 'Move back to chats' : 'Archive'}</span></button>
+    <button class="dd-row" data-a="chat-mute" data-id="${c.id}"><span>🔕</span><span>${chatFlag(c, 'mute') ? 'Unmute' : 'Mute notifications'}</span></button>
+    <div class="dd-sep"></div>
+    <button class="dd-row" data-a="chat-report" data-id="${c.id}"><span>⚑</span><span>Report a message or person</span></button>
+    ${!c.group && others.length ? `<button class="dd-row" data-a="chat-block" data-id="${others[0]}"><span>⛔</span><span>${state.chatSet.blocked.includes(others[0]) ? 'Unblock' : 'Block'} ${esc(member(others[0]).name.split(' ')[0])}</span></button>` : ''}
+    ${c.team ? '' : (!c.group || owner) ? `<button class="dd-row danger" data-a="chat-del" data-id="${c.id}"><span>🗑</span><span>Delete chat</span></button>` : `<button class="dd-row danger" data-a="chat-leave" data-id="${c.id}"><span>↩</span><span>Leave chat</span></button>`}
+  </div>` : ''}</div>`;
+}
+function chatRow(x, c){
+  const last = x.msgs.at(-1), u = chatFlag(x, 'mute') ? 0 : unreadFor(x);
+  const prev = last ? (last.note ? '📝 ' : last.file ? '📎 ' : '') + cleanText(last.text) : 'No messages yet';
+  return `<div class="chat-row ${x.group ? 'team' : ''}"><button class="chat-item" data-a="chat-open" data-id="${x.id}" aria-current="${c && x.id === c.id}"><span class="av">${x.group ? '#' : initials(chatName(x))}</span><span class="t"><b style="font-weight:600">${esc(chatName(x))}${chatFlag(x, 'pin') ? '<span class="pin" title="Pinned">📌</span>' : ''}${chatFlag(x, 'mute') ? '<span class="pin" title="Muted">🔕</span>' : ''}</b><span>${last ? esc((last.from === me().id ? 'You' : member(last.from).name.split(' ')[0]) + ': ' + prev) : prev}</span></span>${u ? `<span class="n">${u}</span>` : ''}</button>${chatMenu(x, 'l')}</div>`;
+}
+function bubbleHTML(c, m, i){
+  const prev = c.msgs[i - 1], mine = m.from === me().id, gap = !prev || m.t - prev.t > 3 * HOUR;
+  if (!mine && state.chatSet.blocked.includes(m.from)) return '';
+  const n = m.note && state.notes.find(x => x.id === m.note);
+  const att = m.note ? `<button class="att" data-a="note-open" data-id="${m.note}">📝 <span>${esc(n ? n.title : 'Note removed')}</span><small>Perennial note</small></button>` : m.file ? `<span class="att">📎 <span>${esc(m.file.name)}</span><small>${fileSize(m.file.size)}</small></span>` : '';
+  return `${gap ? `<span class="when">${when(m.t)}</span>` : ''}<div class="bubble ${mine ? 'me' : ''}">${c.group && !mine && (!prev || prev.from !== m.from || gap) ? `<small>${esc(member(m.from).name)}</small>` : ''}${esc(cleanText(m.text))}${att}</div>`;
+}
 VIEWS.chats = () => {
-  const list = myChats().sort((a, b) => (b.msgs.at(-1)?.t || 0) - (a.msgs.at(-1)?.t || 0));
-  let c = list.find(x => x.id === state.chatOpen) || list[0];
+  const all = myChats().sort((a, b) => (chatFlag(b, 'pin') - chatFlag(a, 'pin')) || ((b.msgs.at(-1)?.t || 0) - (a.msgs.at(-1)?.t || 0)));
+  const live = all.filter(x => !chatFlag(x, 'arch')), arch = all.filter(x => chatFlag(x, 'arch'));
+  let c = all.find(x => x.id === state.chatOpen) || live[0];
   if (c) { state.chatOpen = c.id; if (c.unread) c.unread[me().id] = 0; }
-  const owner = role() === 'owner';
-  return head('Chats', 'Talk with your team. Only the people in a chat can see it.', owner ? `<button class="btn primary" data-a="chat-new">New chat</button>` : '') +
+  const owner = role() === 'owner', team = live.filter(x => x.group), dm = live.filter(x => !x.group);
+  const ownerReps = owner ? state.reports.filter(r => r.toOwner && r.status === 'open').length : 0;
+  const list = `${team.length ? `<div class="chat-sec">Team chats</div>${team.map(x => chatRow(x, c)).join('')}` : ''}
+    ${dm.length ? `<div class="chat-sec">Direct messages</div>${dm.map(x => chatRow(x, c)).join('')}` : ''}
+    ${arch.length ? `<div class="chat-sec">Archived · ${arch.length}<button data-a="chat-showarch">${state.chatArch ? 'Hide' : 'Show'}</button></div>${state.chatArch ? arch.map(x => chatRow(x, c)).join('') : ''}` : ''}`;
+  return head('Chats', 'Talk with your team. Only the people in a chat can see it.', `<div class="row">${owner ? `<button class="btn primary" data-a="chat-new">New chat</button>` : ''}<button class="icon-btn" data-a="chat-set" aria-label="Chat settings and safety" title="Chat settings and safety"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>${ownerReps ? `<span class="ping" style="margin-left:-12px;margin-top:-22px">${ownerReps}</span>` : ''}</div>`) +
   `<div class="chats ${state.chatPane ? 'open' : ''}">
-    <div class="card chat-list">${list.map(x => { const last = x.msgs.at(-1), u = unreadFor(x); return `<button class="chat-item" data-a="chat-open" data-id="${x.id}" aria-current="${c && x.id === c.id}"><span class="av">${x.group ? '#' : initials(chatName(x))}</span><span class="t"><b style="font-weight:600">${esc(chatName(x))}</b><span>${last ? esc((last.from === me().id ? 'You' : member(last.from).name.split(' ')[0]) + ': ' + last.text) : 'No messages yet'}</span></span>${u ? `<span class="n">${u}</span>` : ''}</button>`; }).join('') || '<div class="empty">No chats yet.</div>'}</div>
-    ${c ? `<div class="card chat-pane"><div class="ch"><div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0"><button class="btn sm mobile-only" data-a="chat-back" aria-label="All chats">‹</button><div style="min-width:0"><b>${esc(chatName(c))}</b><p class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.members.map(id => id === me().id ? 'You' : member(id).name.split(' ')[0]).join(', ')}</p></div></div>${owner && c.group ? `<button class="btn sm" data-a="chat-members" data-id="${c.id}">People</button>` : ''}</div>
-      <div class="msgs" id="msgs">${c.msgs.map((m, i) => { const prev = c.msgs[i - 1], mine = m.from === me().id, gap = !prev || m.t - prev.t > 3 * HOUR;
-        return `${gap ? `<span class="when">${when(m.t)}</span>` : ''}<div class="bubble ${mine ? 'me' : ''}">${c.group && !mine && (!prev || prev.from !== m.from || gap) ? `<small>${esc(member(m.from).name)}</small>` : ''}${esc(m.text)}</div>`; }).join('') || '<div class="empty">Say hello.</div>'}</div>
-      <div class="composer"><input class="input" id="chatIn" placeholder="Message ${esc(c.group ? c.name : chatName(c).split(' ')[0])}" aria-label="Message" autocomplete="off"><button class="btn primary" data-a="chat-send">Send</button></div></div>` : `<div class="card"><div class="empty">${owner ? 'Start a chat with your team.' : 'You’re not in any chats yet.'}</div></div>`}
+    <div class="card chat-list">${list.trim() || '<div class="empty">No chats yet.</div>'}</div>
+    ${c ? `<div class="card chat-pane"><div class="ch"><div class="row" style="gap:10px;flex-wrap:nowrap;min-width:0"><button class="btn sm mobile-only" data-a="chat-back" aria-label="All chats">‹</button><div style="min-width:0"><b>${c.group ? '# ' : ''}${esc(chatName(c))}</b><p class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.group ? 'Team chat · ' : 'Direct message · '}${c.members.map(id => id === me().id ? 'You' : member(id).name.split(' ')[0]).join(', ')}</p></div></div><div class="ch-tools">${owner && c.group ? `<button class="btn sm" data-a="chat-members" data-id="${c.id}">People</button>` : ''}${chatMenu(c, 'h')}</div></div>
+      <div class="msgs" id="msgs">${c.msgs.map((m, i) => bubbleHTML(c, m, i)).join('') || '<div class="empty">Say hello.</div>'}</div>
+      <div class="composer"><button class="icon-btn" data-a="chat-attach" aria-label="Attach a file or note" title="Attach a file or Perennial note"><svg viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button><input class="input" id="chatIn" placeholder="Message ${esc(c.group ? c.name : chatName(c).split(' ')[0])}" aria-label="Message" autocomplete="off"><button class="btn primary" data-a="chat-send">Send</button></div></div>` : `<div class="card"><div class="empty">${owner ? 'Start a chat with your team.' : 'You’re not in any chats yet.'}</div></div>`}
   </div>
-  <p class="small" style="margin-top:12px">Chats live inside Wayfinder, so you don’t need another app. ${info('Messages are stored with your account. For a small business this costs Wayfinder well under a penny a month, so chats are included on every plan.')}</p>`;
+  <p class="small" style="margin-top:12px">Chats are private to the people in them and encrypted in transit and at rest. ${info('Chats aren’t end-to-end encrypted, which is what lets a report be reviewed. Wayfinder only looks when someone sends a report, and only at the messages around it.')}</p>`;
 };
 
 /* ---------- Comments ---------- */
@@ -1862,6 +2007,7 @@ function sourcesHTML(){
 
 /* ---------- Sheets: team, chats, comments, sources ---------- */
 function extraSheet(){
+  const more = moreSheet(); if (more) return more;
   if (SH.kind === 'invite') {
     const r = SH.role || 'manager';
     return `<h2>Invite someone</h2><p class="small">They get an email with a link. Nothing is shared until they accept, and you can cancel the invite or remove them at any time.</p>
@@ -1918,6 +2064,7 @@ function extraSheet(){
 
 /* ---------- Actions: team, chats, comments, smart, sources ---------- */
 function extraAction(a, el, id, k, v){
+  if (moreAction(a, el, id, k, v)) return true;
   switch (a) {
     case 'invite': openSheet({kind:'invite', role:'manager'}); return true;
     case 'inv-role': { const nm = $('#invName').value, em = $('#invEmail').value; SH.role = v; renderSheet(); $('#invName').value = nm; $('#invEmail').value = em; return true; }
@@ -1977,7 +2124,9 @@ function extraAction(a, el, id, k, v){
 }
 function sendChat(){
   const inp = $('#chatIn'), t = inp ? inp.value.trim() : ''; if (!t) return;
+  PROFANE.lastIndex = 0;
   const c = state.chats.find(x => x.id === state.chatOpen); const from = me().id;
+  if (state.chatSet.filter === 'block' && PROFANE.test(t)) { PROFANE.lastIndex = 0; toast('That message has a filtered word. Edit it to send.'); return; }
   c.msgs.push({from, text:t, t:Date.now()});
   c.members.filter(x => x !== from).forEach(x => { c.unread = c.unread || {}; c.unread[x] = (c.unread[x] || 0) + 1; });
   render(); scrollChat(); $('#chatIn').focus();
@@ -2140,8 +2289,8 @@ function queueItem(q){
 }
 
 VIEWS.bridge = () => {
-  const B = state.bridge, tabs = seg([['overview', 'Overview'], ['traffic', 'Traffic'], ['socials', 'Our socials'], ['house', 'House content'], ['access', 'Access']], B.tab, 'br-tab');
-  return head('Bridge', `Everything about Wayfinder itself, in one place. Only ${esc(FOUNDER_EMAILS[0])} can see this page.`, tabs) + (({overview:brOverview, traffic:brTraffic, socials:brSocials, house:brHouse, access:brAccess})[B.tab])();
+  const B = state.bridge, tabs = seg([['overview', 'Overview'], ['reports', `Reports${openReports() ? `<span class="ping">${openReports()}</span>` : ''}`], ['traffic', 'Traffic'], ['socials', 'Our socials'], ['house', 'House content'], ['access', 'Access']], B.tab, 'br-tab');
+  return head('Bridge', `Everything about Wayfinder itself, in one place. Only ${esc(FOUNDER_EMAILS[0])} can see this page.`, tabs) + (({overview:brOverview, reports:brReports, traffic:brTraffic, socials:brSocials, house:brHouse, access:brAccess})[B.tab])();
 };
 function brOverview(){
   const n = BR.paying.at(-1), m = BR.mrr.at(-1), pm = BR.mrr.at(-2), cost = BR.costs.reduce((t, c) => t + c[1], 0), margin = (m - cost) / m * 100;
@@ -2347,6 +2496,7 @@ function renderSheet(){
         ${g.perSync ? `<div class="setrow"><div class="lbl"><b>2. Show Wayfinder posts and events in Perennial</b><span class="small">Scheduled posts and Wayfinder events appear in Perennial, kept in their own “Wayfinder” calendar and folder so they never mix with personal notes.</span></div>${sw(g.perToPer, 'per-t', 'data-k="perToPer" aria-label="Show Wayfinder items in Perennial"')}</div>
         <div class="setrow stack"><div class="lbl"><b>Which Perennial notes show in Wayfinder</b><span class="small">Folder only keeps personal notes out of your business tools.</span></div>${seg([['folder', 'Wayfinder folder only'], ['all', 'All notes']], g.perScope, 'per-scope')}</div>` : ''}
       </div>
+      ${perFolderHTML()}
       <p class="small">You can change or turn off either option any time. Turning sync off removes nothing from Perennial.</p>`;
   } else if (SH.kind === 'practice') {
     wide = true;
@@ -2389,6 +2539,170 @@ function renderSheet(){
 }
 
 /* ---------- Render + events ---------- */
+/* ---------- Batch 6: safety, notes, menus ---------- */
+Object.assign(state, {dd:null, chatArch:false, chatSet:{filter:'mask', blocked:[], notify:'all'}, noteF:{filter:'all', tag:'', sort:'updated'}, pnFiles:[], perCode:null, strikes:{'tom-b':1}});
+if (!state.ui.noteView) state.ui.noteView = 'card';
+state.notes.forEach((n, i) => { n.tags = n.tags || [['ideas', 'storms'], ['quotes'], ['promo', 'december']][i] || []; n.files = n.files || []; });
+if (state.notes[2]) { state.notes[2].pinned = true; state.notes[2].color = '#E5A93B'; state.notes[2].files = [{name:'gutter-guard-pricing.pdf', size:248000}]; }
+state.reports = [
+  {id:'r1', t:Date.now() - 5 * HOUR, brand:'Maple Street Bakery', owner:{name:'Priya Shah', email:'priya@maplestreet-example.com'}, by:{name:'Jess Carter', role:'Manager'}, who:{key:'tom-b', name:'Tom Baker', role:'Manager'}, reason:'Harassment or bullying', details:'Keeps making comments about my weight in the team chat after I asked him to stop.', ctx:[{from:'Tom Baker', text:'lol maybe skip the samples today'}, {from:'Jess Carter', text:'Please stop with that.'}, {from:'Tom Baker', text:'relax it’s a joke', hit:true}], toOwner:true, toWf:true, status:'open', reply:'It was a joke, I didn’t mean anything by it.'},
+  {id:'r2', t:Date.now() - 2 * DAY, brand:'Lakeside Dental', owner:{name:'Dr. Mark Ellis', email:'mark@lakeside-example.com'}, by:{name:'Ana Ruiz', role:'Viewer'}, who:{key:'kyle-s', name:'Kyle Simmons', role:'Manager'}, reason:'Spam or scams', details:'Sent everyone a link to a crypto giveaway.', ctx:[{from:'Kyle Simmons', text:'free coins here 👉 bit.ly/…', hit:true}], toOwner:false, toWf:true, status:'dismissed', note:'Owner confirmed the account was hacked. Password reset.'}
+];
+const openReports = () => isFounder() ? state.reports.filter(r => r.toWf && r.status === 'open').length : 0;
+const REASONS = ['Harassment or bullying', 'Hate speech or slurs', 'Threats or safety concern', 'Sexual or explicit content', 'Spam or scams', 'Sharing private info', 'Something else'];
+const SEVERE = ['Hate speech or slurs', 'Threats or safety concern', 'Sexual or explicit content'];
+const ACCT_ICON = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.3c1.4.7 2.3 2.2 2.6 4.2"/></svg>';
+function acctDD(key, keys, hidden, a, right){
+  const on = keys.filter(k => !hidden.has(k)).length, open = state.dd === key;
+  return `<div class="dd"><button class="btn acct-btn" data-a="dd" data-k="${key}" aria-expanded="${open}" aria-haspopup="true" title="Turn accounts on and off">${ACCT_ICON}Accounts · ${on === keys.length ? 'All' : on + ' of ' + keys.length} ▾</button>${open ? `<div class="dd-menu ${right ? 'right' : ''}" role="menu"><p class="small">Show or hide accounts on this page</p>${keys.map(k => `<button class="dd-row" data-a="${a}" data-k="${k}" role="menuitemcheckbox" aria-checked="${!hidden.has(k)}">${mono(k)}<span>${PLATFORMS[k].name}</span><span class="switch" aria-checked="${!hidden.has(k)}"></span></button>`).join('')}</div>` : ''}</div>`;
+}
+const NOTIFY_EVENTS = [['approval', 'A draft needs approval', ''], ['fail', 'A post failed to send', 'You get the post, the platform, when it was due, the reason in plain words, how many retries ran, and a one-tap Retry, Fix or Reconnect.'], ['xcap', 'X charges reach 80% of your limit', ''], ['report', 'Someone on your team reports a chat', ''], ['digest', 'Weekly results summary', '']];
+function notifyCard(){
+  const N = state.settings.notify, ev = NOTIFY_EVENTS.filter(e => e[0] !== 'report' || role() === 'owner');
+  return `<div class="card"><h2 style="margin-bottom:6px">Notifications${info('Pick any mix for each alert. Push goes to the Wayfinder app and your browser.')}</h2><p class="small" style="margin-bottom:12px">Choose where each alert reaches you.</p><div class="chmatrix"><span></span><span class="hd">In app</span><span class="hd">Email</span><span class="hd">Push</span>
+    ${ev.map(([k, label, tip]) => `<div class="ev"><b>${label}</b>${tip ? info(tip) : ''}</div>${['app', 'email', 'push'].map(ch => `<div class="c"><button class="chk" data-a="ntf" data-k="${k}" data-v="${ch}" aria-pressed="${!!N[k][ch]}" aria-label="${label}: ${ch}">✓</button></div>`).join('')}`).join('')}</div></div>`;
+}
+function perFolderHTML(){
+  if (!state.integrations.perennial) return '';
+  return `<div class="warnbox" style="margin-top:10px"><b>Your “Wayfinder” folder in Perennial</b><span>Linking made this folder for you. So nothing gets unsynced by accident, it can only be deleted here, or inside Perennial with a 6-digit code from this screen.</span>
+    <div class="row" style="margin-top:8px">${state.perCode ? `<span class="tag blue num" style="font-size:15px;letter-spacing:.15em">${state.perCode.code}</span><span class="small">Type this in Perennial within 10 minutes.</span>` : `<button class="btn sm" data-a="per-code">Get a delete code</button>`}<button class="btn sm danger" data-a="per-unlink">Unlink Perennial…</button></div></div>`;
+}
+function brReports(){
+  const list = state.reports.filter(r => r.toWf).sort((a, b) => ((b.status === 'open') - (a.status === 'open')) || b.t - a.t);
+  const open = list.filter(r => r.status === 'open').length;
+  return `<div class="card" style="margin-bottom:var(--gap)"><div class="card-h"><h2>How reports are handled${info('Strikes expire after 12 months. The reported person is told a report was made, not who made it, and gets 7 days to share their side.')}</h2><span class="small">${open} open · ${list.length - open} closed</span></div>
+    <div class="policy"><div><span class="small">Strike 1</span><b>Warning</b><span class="small">Private notice with the rule they broke.</span></div><div><span class="small">Strike 2</span><b>7-day chat suspension</b><span class="small">They can still post and see results.</span></div><div><span class="small">Strike 3</span><b>Review for removal</b><span class="small">You decide after talking with the owner.</span></div><div><span class="small">Severe</span><b>Can skip steps</b><span class="small">Threats, hate or explicit content.</span></div></div></div>
+  <div class="grid">${list.map(r => { const st = state.strikes[r.who.key] || 0, sev = SEVERE.includes(r.reason), sug = sev ? 'Severe: suspend now, then review' : st === 0 ? 'Suggested: warning' : st === 1 ? 'Suggested: 7-day suspension' : 'Suggested: review for removal';
+    return `<div class="card rep"><div class="spread"><div><b>${esc(r.reason)}</b><p class="small">${when(r.t)} · ${esc(r.brand)}</p></div><span class="tag ${r.status === 'open' ? 'amber' : r.status === 'dismissed' ? '' : 'red'}">${cap(r.status)}</span></div>
+      <div class="grid g3" style="gap:10px"><div><span class="small">Reported</span><br><b>${esc(r.who.name)}</b> <span class="small">${esc(r.who.role)}</span><div class="strikes" title="${st} of 3 strikes" style="margin-top:6px">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}"></i>`).join('')}</div></div><div><span class="small">Reported by</span><br><b>${esc(r.by.name)}</b> <span class="small">${esc(r.by.role)}</span></div><div><span class="small">Account owner</span><br><b>${esc(r.owner.name)}</b><br><span class="small">${esc(r.owner.email)}${r.toOwner ? ' · also notified' : ''}</span></div></div>
+      ${r.details ? `<p>“${esc(r.details)}”</p>` : ''}
+      <div class="rep-ctx">${r.ctx.map(m => `<span class="${m.hit ? 'hit' : ''}"><b style="font-weight:600">${esc(m.from)}:</b> ${esc(m.text)}</span>`).join('')}</div>
+      ${r.reply ? `<p class="small"><b>Their side:</b> “${esc(r.reply)}”</p>` : r.status === 'open' ? '<p class="small">Waiting on their side (7 days to respond).</p>' : ''}
+      ${r.note ? `<p class="small"><b>Outcome:</b> ${esc(r.note)}</p>` : ''}
+      ${r.status === 'open' ? `<div class="spread"><span class="small" style="color:var(--amber)">${sug}</span><div class="row"><button class="btn sm" data-a="rep-owner" data-id="${r.id}">Message owner</button><button class="btn sm" data-a="rep-warn" data-id="${r.id}">Warn</button><button class="btn sm" data-a="rep-susp" data-id="${r.id}">Suspend 7 days</button><button class="btn sm danger" data-a="rep-ban" data-id="${r.id}">Remove…</button><button class="btn link" data-a="rep-dismiss" data-id="${r.id}">Dismiss</button></div></div>` : `<div class="row"><button class="btn link" data-a="rep-reopen" data-id="${r.id}">Reopen</button></div>`}
+    </div>`; }).join('') || '<div class="card"><div class="empty">No reports. Smooth sailing.</div></div>'}</div>`;
+}
+function addFiles(target, files){
+  const ok = [];
+  for (const f of files) { if (f.size > FILE_CAP) toast(`${f.name} is over the 25 MB limit.`); else ok.push({name:f.name, size:f.size}); }
+  if (!ok.length) return;
+  if (target === 'new') state.pnFiles.push(...ok);
+  else if (target === 'chat') { const c = state.chats.find(x => x.id === state.chatOpen); ok.forEach(f => c.msgs.push({from:me().id, text:'Shared a file', file:f, t:Date.now()})); closeSheet(true); render(); scrollChat(); toast(ok.length > 1 ? `${ok.length} files sent` : 'File sent'); return; }
+  else { const n = state.notes.find(x => x.id === target); n.files = (n.files || []).concat(ok); n.updated = Date.now(); toast(`Attached to “${n.title}”`); }
+  render();
+}
+function moreSheet(){
+  const k = SH.kind;
+  if (k === 'chat-del') { const c = state.chats.find(x => x.id === SH.id);
+    return `<h2>Delete “${esc(chatName(c))}”?</h2><p>${c.group ? 'This removes the chat and its messages for everyone in it.' : 'This removes the chat and its messages for both of you.'} It can’t be undone. Archive keeps it out of the way without losing anything.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="chat-arch" data-id="${c.id}">Archive instead</button><button class="btn danger" data-a="chat-del-yes" data-id="${c.id}">Delete</button></div>`; }
+  if (k === 'chat-report') { const c = state.chats.find(x => x.id === SH.id), others = c.members.filter(x => x !== me().id), owner = role() === 'owner', on = state.team.find(m => m.role === 'owner');
+    return `<h2>Report a message or person</h2><p class="small">Reports are private. The person is told a report was made, but not by whom.</p>
+      <label class="field">Who are you reporting?${sel(others.map(id => [id, member(id).name]), others[0], 'id="repWho"')}</label>
+      <div class="grid" style="gap:6px"><b style="font-size:14px">What happened?</b><div class="radio-list">${REASONS.map((r, i) => `<label><input type="radio" name="repWhy" value="${i}" ${i ? '' : 'checked'}><span>${r}</span></label>`).join('')}</div></div>
+      <label class="field">Details (optional)<textarea class="input" id="repTxt" rows="2" placeholder="Anything that helps us understand"></textarea></label>
+      <div class="grid" style="gap:8px"><b style="font-size:14px">Send to</b>${owner ? '' : `<label class="check"><input type="checkbox" id="repOwner" checked><span>${esc(on ? on.name : 'Account owner')} <span class="small">· account owner</span></span></label>`}<label class="check"><input type="checkbox" id="repWf" ${owner ? 'checked' : ''}><span>Wayfinder Safety <span class="small">· reviewed by the Wayfinder team</span></span></label>${c.group ? '' : `<label class="check"><input type="checkbox" id="repBlock"><span>Also block them</span></label>`}</div>
+      <p class="small">The last 20 messages are attached so the report can be reviewed. If someone is in danger, contact local emergency services first.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button><button class="btn primary" data-a="rep-send" data-id="${c.id}">Send report</button></div>`; }
+  if (k === 'chat-set') { const C = state.chatSet, owner = role() === 'owner', mine = state.reports.filter(r => r.toOwner && r.brand === state.brand.name);
+    return `<div class="spread"><h2>Chat settings & safety</h2><button class="btn sm" data-a="sheet-close">Done</button></div>
+      <div class="setrow stack"><div class="lbl"><b>Profanity filter</b><span class="small">Applies to messages you see. Block stops your own messages with filtered words from sending.</span></div>${seg([['off', 'Off'], ['mask', 'Hide words'], ['block', 'Hide & block']], C.filter, 'cs-filter')}</div>
+      <div class="setrow stack"><div class="lbl"><b>Chat notifications</b></div>${seg([['all', 'All messages'], ['dm', 'Direct messages only'], ['off', 'Off']], C.notify, 'cs-notify')}</div>
+      <div class="setrow stack"><div class="lbl"><b>Report a problem</b><span class="small">Open a chat, tap ⋯, then Report. Send it to ${owner ? 'Wayfinder Safety' : 'your account owner, Wayfinder Safety, or both'}.</span></div></div>
+      <div class="setrow stack"><div class="lbl"><b>Blocked people</b><span class="small">${C.blocked.length ? '' : 'No one. Blocking hides their messages from you and stops direct messages.'}</span></div>${C.blocked.map(id => `<div class="spread"><span>${esc(member(id).name)}</span><button class="btn sm" data-a="chat-block" data-id="${id}">Unblock</button></div>`).join('')}</div>
+      ${owner ? `<div class="setrow stack"><div class="lbl"><b>Reports from your team${mine.filter(r => r.status === 'open').length ? `<span class="ping">${mine.filter(r => r.status === 'open').length}</span>` : ''}</b><span class="small">You can talk it through, remove someone from a chat, or pass it to Wayfinder Safety.</span></div>
+        ${mine.map(r => `<div class="card rep" style="padding:12px"><div class="spread"><b>${esc(r.reason)}</b><span class="tag ${r.status === 'open' ? 'amber' : ''}">${cap(r.status)}</span></div><span class="small">${esc(r.by.name)} reported ${esc(r.who.name)} · ${when(r.t)}</span>${r.details ? `<p>“${esc(r.details)}”</p>` : ''}${r.status === 'open' ? `<div class="row"><button class="btn sm" data-a="orep-esc" data-id="${r.id}" ${r.toWf ? 'disabled' : ''}>${r.toWf ? 'Sent to Wayfinder' : 'Send to Wayfinder'}</button><button class="btn sm" data-a="orep-done" data-id="${r.id}">Mark resolved</button></div>` : ''}</div>`).join('') || '<p class="small">No reports.</p>'}</div>` : ''}`; }
+  if (k === 'chat-attach') { const notes = notesVisible();
+    return `<h2>Attach to this chat</h2><label class="drop" data-drop="chat">📎 Drop a file here or <u>browse</u><input type="file" multiple hidden data-attach="chat"></label><p class="small">Up to 25 MB per file.</p>
+      ${notes.length ? `<b style="font-size:14px">Or share a Perennial note</b><div class="grid" style="gap:6px">${notes.map(n => `<button class="dd-row" data-a="chat-note" data-id="${n.id}" style="border:1px solid var(--line)"><span>📝</span><span>${esc(n.title)}</span></button>`).join('')}</div>` : ''}
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button></div>`; }
+  if (k === 'note-share') { const n = state.notes.find(x => x.id === SH.id), chats = hasTeam() ? myChats() : [];
+    return `<h2>Share “${esc(n.title)}”</h2><p class="small">Teammates can open it from the chat. In Perennial it stays in your Wayfinder folder.</p>
+      ${chats.length ? `<div class="grid" style="gap:6px">${chats.map(c => `<button class="dd-row" data-a="share-to" data-id="${c.id}" data-k="${n.id}" style="border:1px solid var(--line)"><span>${c.group ? '#' : '💬'}</span><span>${esc(chatName(c))}</span></button>`).join('')}</div>` : '<p class="small">Invite your team to share notes in chat.</p>'}
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-a="note-copy" data-id="${n.id}">Copy text</button><button class="btn" data-a="sheet-close">Close</button></div>`; }
+  if (k === 'note-edit') { const n = state.notes.find(x => x.id === SH.id);
+    return `<h2>Tags & color</h2><label class="field">Tags<input class="input" id="neTags" value="${esc((n.tags || []).join(', '))}" placeholder="promo, ideas"></label>
+      <div class="grid" style="gap:6px"><b style="font-size:14px">Color</b><div class="colors">${NOTE_COLORS.map(([c, l]) => `<button data-a="ne-color" data-k="${c}" aria-pressed="${(SH.color ?? n.color ?? '') === c}" aria-label="${l}" title="${l}" style="background:${c || 'var(--fill-2)'}"></button>`).join('')}</div></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button><button class="btn primary" data-a="ne-save" data-id="${n.id}">Save</button></div>`; }
+  if (k === 'per-unlink') return `<h2>Unlink Perennial?</h2><p>Your notes in Perennial are never touched except the Wayfinder folder, and only if you choose to delete it.</p>
+      <div class="grid" style="gap:10px"><button class="btn" data-a="per-unlink-keep">Unlink and keep the Wayfinder folder</button><label class="field">To delete the folder too, type DELETE<input class="input" id="perDel" autocomplete="off"></label><button class="btn danger" data-a="per-unlink-del">Unlink and delete the folder</button></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button></div>`;
+  if (k === 'rep-ban') { const r = state.reports.find(x => x.id === SH.id);
+    return `<h2>Remove ${esc(r.who.name)}?</h2><p>They lose access to ${esc(r.brand)} and can’t be re-invited without your OK. ${esc(r.owner.name)} gets an email explaining why. Their posts and the account itself are not affected.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button><button class="btn danger" data-a="rep-ban-yes" data-id="${r.id}">Remove person</button></div>`; }
+  if (k === 'rep-owner') { const r = state.reports.find(x => x.id === SH.id);
+    return `<h2>Message ${esc(r.owner.name)}</h2><p class="small">Sent from Wayfinder Safety to ${esc(r.owner.email)}. The reporter’s name is only included if you keep it below.</p><textarea class="input" id="repMsg" rows="6">Hi ${esc(r.owner.name.split(' ')[0])},\n\nWe received a report about ${esc(r.who.name)} in your team chat (${esc(r.reason.toLowerCase())}). Before we take any action, we’d like to hear what you know.\n\nThanks,\nWayfinder Safety</textarea><div class="row" style="justify-content:flex-end"><button class="btn" data-a="sheet-close">Cancel</button><button class="btn primary" data-a="rep-owner-send" data-id="${r.id}">Send</button></div>`; }
+  return null;
+}
+function moreAction(a, el, id, k, v){
+  const rep = () => state.reports.find(x => x.id === id), chat = () => state.chats.find(x => x.id === id);
+  const flag = (c, f) => { c[f] = c[f] || {}; c[f][me().id] = !c[f][me().id]; return c[f][me().id]; };
+  switch (a) {
+    case 'mini': state.ui.mini = !state.ui.mini; applyTheme(); $('#miniT').setAttribute('aria-label', state.ui.mini ? 'Expand menu' : 'Collapse menu'); $('#miniT').title = state.ui.mini ? 'Expand menu' : 'Collapse menu'; return true;
+    case 'dd': state.dd = state.dd === k ? null : k; render(); return true;
+    case 'chat-pin': { const on = flag(chat(), 'pin'); state.dd = null; render(); toast(on ? 'Pinned to top' : 'Unpinned'); return true; }
+    case 'chat-arch': { const on = flag(chat(), 'arch'); state.dd = null; if (SH) closeSheet(true); if (on && state.chatOpen === id) state.chatOpen = null; render(); toast(on ? 'Archived. Find it at the bottom of your chats.' : 'Moved back to chats'); return true; }
+    case 'chat-mute': { const on = flag(chat(), 'mute'); state.dd = null; render(); toast(on ? 'Muted' : 'Unmuted'); return true; }
+    case 'chat-showarch': state.chatArch = !state.chatArch; render(); return true;
+    case 'chat-del': state.dd = null; openSheet({kind:'chat-del', id}); return true;
+    case 'chat-del-yes': state.chats = state.chats.filter(x => x.id !== id); state.chatOpen = null; state.chatPane = false; closeSheet(); toast('Chat deleted'); return true;
+    case 'chat-leave': { const c = chat(); c.members = c.members.filter(x => x !== me().id); state.dd = null; state.chatOpen = null; render(); toast('You left the chat'); return true; }
+    case 'chat-block': { const b = state.chatSet.blocked, on = !b.includes(id); on ? b.push(id) : b.splice(b.indexOf(id), 1); state.dd = null; render(); if (SH) renderSheet(); toast(on ? `${member(id).name.split(' ')[0]} is blocked` : 'Unblocked'); return true; }
+    case 'chat-report': state.dd = null; render(); openSheet({kind:'chat-report', id}); return true;
+    case 'chat-set': openSheet({kind:'chat-set'}); return true;
+    case 'cs-filter': state.chatSet.filter = v; renderSheet(); render(); return true;
+    case 'cs-notify': state.chatSet.notify = v; renderSheet(); return true;
+    case 'rep-send': {
+      const c = chat(), who = member($('#repWho').value), why = REASONS[+document.querySelector('[name="repWhy"]:checked').value], toOwner = role() !== 'owner' && $('#repOwner').checked, toWf = $('#repWf').checked;
+      if (!toOwner && !toWf) { toast('Pick at least one place to send it.'); return true; }
+      const on = state.team.find(m => m.role === 'owner') || me();
+      state.reports.unshift({id:'r' + (++eseq), t:Date.now(), brand:state.brand.name, owner:{name:on.name, email:on.email}, by:{name:me().name, role:ROLE_NAME[role()]}, who:{key:who.id, name:who.name, role:ROLE_NAME[who.role]}, reason:why, details:$('#repTxt').value.trim(), ctx:c.msgs.slice(-20).filter(m => m.from === who.id).slice(-3).map(m => ({from:who.name, text:m.text, hit:true})), toOwner, toWf, status:'open'});
+      if ($('#repBlock') && $('#repBlock').checked && !state.chatSet.blocked.includes(who.id)) state.chatSet.blocked.push(who.id);
+      closeSheet(); renderNav(); toast(`Report sent${toOwner && toWf ? ' to your owner and Wayfinder' : toWf ? ' to Wayfinder Safety' : ' to your account owner'}. Thank you for telling us.`); return true;
+    }
+    case 'orep-esc': rep().toWf = true; renderSheet(); renderNav(); toast('Sent to Wayfinder Safety'); return true;
+    case 'orep-done': rep().status = 'resolved'; renderSheet(); render(); toast('Marked resolved'); return true;
+    case 'rep-warn': case 'rep-susp': { const r = rep(), s = state.strikes; s[r.who.key] = Math.min(3, (s[r.who.key] || 0) + (a === 'rep-susp' && !s[r.who.key] ? 2 : 1)); r.status = a === 'rep-warn' ? 'warned' : 'suspended'; r.note = a === 'rep-warn' ? `Warning sent. ${r.owner.name} notified.` : `Chat suspended for 7 days. ${r.owner.name} notified.`; render(); renderNav(); toast(r.note); return true; }
+    case 'rep-ban': openSheet({kind:'rep-ban', id}); return true;
+    case 'rep-ban-yes': { const r = rep(); r.status = 'removed'; r.note = `${r.who.name} removed from ${r.brand}.`; state.strikes[r.who.key] = 3; closeSheet(); renderNav(); toast(r.note); return true; }
+    case 'rep-dismiss': { const r = rep(); r.status = 'dismissed'; r.note = 'No action. Both people were told it was reviewed.'; render(); renderNav(); toast('Dismissed'); return true; }
+    case 'rep-reopen': { const r = rep(); r.status = 'open'; delete r.note; render(); renderNav(); return true; }
+    case 'rep-owner': openSheet({kind:'rep-owner', id}); return true;
+    case 'rep-owner-send': { const r = rep(); closeSheet(); toast(`Sent to ${r.owner.email}`); return true; }
+    case 'ntf': { const N = state.settings.notify[k]; N[v] = !N[v]; el.setAttribute('aria-pressed', N[v]); if (k === 'fail' && !N.app && !N.email && !N.push) toast('Failed posts will still show on Home, but you won’t get an alert.'); return true; }
+    case 'note-view': state.ui.noteView = v; applyTheme(); render(); return true;
+    case 'note-filter': state.noteF.filter = v; render(); return true;
+    case 'note-tag': state.noteF.tag = state.noteF.tag === k ? '' : k; render(); return true;
+    case 'note-pin': { const n = state.notes.find(x => x.id === id); n.pinned = !n.pinned; render(); return true; }
+    case 'note-share': openSheet({kind:'note-share', id}); return true;
+    case 'note-edit': openSheet({kind:'note-edit', id}); return true;
+    case 'ne-color': SH.color = k; renderSheet(); return true;
+    case 'ne-save': { const n = state.notes.find(x => x.id === id); n.tags = $('#neTags').value.split(',').map(t => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean); if (SH.color !== undefined) n.color = SH.color; n.updated = Date.now(); closeSheet(); toast('Note updated'); return true; }
+    case 'note-copy': { const n = state.notes.find(x => x.id === id); try { navigator.clipboard.writeText(n.title + '\n\n' + n.body); } catch (e) {} toast('Copied'); return true; }
+    case 'note-open': { const n = state.notes.find(x => x.id === id); if (!n) { toast('That note was removed.'); return true; } state.noteQ = n.title; go('perennial'); return true; }
+    case 'share-to': case 'chat-note': {
+      const cid = a === 'share-to' ? id : state.chatOpen, nid = a === 'share-to' ? k : id, c = state.chats.find(x => x.id === cid), n = state.notes.find(x => x.id === nid);
+      c.msgs.push({from:me().id, text:'Shared a note: ' + n.title, note:n.id, t:Date.now()}); n.shared = chatName(c);
+      closeSheet(true); if (a === 'share-to') { toast(`Shared to ${chatName(c)}`); render(); } else { render(); scrollChat(); } return true;
+    }
+    case 'chat-attach': openSheet({kind:'chat-attach'}); return true;
+    case 'file-rm': { if (id === 'new') state.pnFiles.splice(+k, 1); else state.notes.find(x => x.id === id).files.splice(+k, 1); render(); return true; }
+    case 'pn-save': { const ti = $('#pnTitle').value.trim(), bd = $('#pnBody').value.trim(), dt = $('#pnDate').value; if (!ti && !bd) { toast('Write something first.'); return true; }
+      state.notes.push({id:'n' + (++eseq), folder:'Wayfinder', title:ti || bd.slice(0, 40), body:bd, date:dt ? new Date(dt + 'T09:00').getTime() : null, updated:Date.now(), tags:$('#pnTags').value.split(',').map(t => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean), files:state.pnFiles.splice(0)}); toast('Saved to Perennial'); render(); return true; }
+    case 'per-code': state.perCode = {code:String(Math.floor(100000 + Math.random() * 900000)), until:Date.now() + 600000}; setTimeout(() => { state.perCode = null; if (SH && SH.kind === 'perennial') renderSheet(); }, 600000); renderSheet(); return true;
+    case 'per-unlink': openSheet({kind:'per-unlink'}); return true;
+    case 'per-unlink-keep': state.integrations.perennial = false; closeSheet(); toast('Perennial unlinked. Your Wayfinder folder is still in Perennial.'); return true;
+    case 'per-unlink-del': if ($('#perDel').value.trim().toUpperCase() !== 'DELETE') { toast('Type DELETE to confirm.'); return true; } state.integrations.perennial = false; state.notes = state.notes.filter(n => n.folder !== 'Wayfinder'); closeSheet(); toast('Perennial unlinked and the Wayfinder folder deleted'); return true;
+  }
+  return false;
+}
+document.addEventListener('click', e => { if (state.dd && !e.target.closest('.dd')) { state.dd = null; render(); } });
+document.addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.attach) { addFiles(e.target.dataset.attach, e.target.files); e.target.value = ''; }
+  if (e.target.id === 'noteSort') { state.noteF.sort = e.target.value; render(); }
+});
+document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('drag'); } });
+document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) d.classList.remove('drag'); });
+document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('[data-drop]'); if (d) { e.preventDefault(); d.classList.remove('drag'); addFiles(d.dataset.drop, e.dataTransfer.files); } });
+
 function render(){
   if (!navFor().includes(state.view)) state.view = 'home';
   document.documentElement.setAttribute('data-role', role());
