@@ -504,6 +504,7 @@ body.locked{overflow:hidden}
 .kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){.kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stream{display:grid;gap:12px;align-content:start}
+.soonpill{margin-left:auto;font-size:11px;font-weight:600;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 .rules{margin:0;padding-left:18px;display:grid;gap:9px;font-size:14px;line-height:1.45}
 .rules b{font-weight:600}
 @media (max-width:860px){.nav button[data-v="bridge"]{display:none}}
@@ -1991,18 +1992,32 @@ function scrollChat(){ const m = $('#msgs'); if (m) m.scrollTop = m.scrollHeight
 
 /* ---------- Sign in ---------- */
 const PROVIDERS = [['google', 'Google', 'G'], ['apple', 'Apple', 'A'], ['microsoft', 'Microsoft', 'M'], ['facebook', 'Facebook', 'f']];
-function authLoad(){ try { return JSON.parse(localStorage.getItem('wf-auth') || 'null'); } catch (e) { return null; } }
-function authSave(v){ try { v ? localStorage.setItem('wf-auth', JSON.stringify(v)) : localStorage.removeItem('wf-auth'); } catch (e) {} }
-state.auth = authLoad() || {signedIn:false};
+const LIVE = !!window.WF;
+function authLoad(){ if (LIVE) return null; try { return JSON.parse(localStorage.getItem('wf-auth') || 'null'); } catch (e) { return null; } }
+function authSave(v){ if (LIVE) return; try { v ? localStorage.setItem('wf-auth', JSON.stringify(v)) : localStorage.removeItem('wf-auth'); } catch (e) {} }
+state.auth = LIVE ? {signedIn:false, loading:true} : (authLoad() || {signedIn:false});
 state.authUI = {mode:location.hash === '#signup' ? 'signup' : 'signin', msg:''};
+const AUTH_ERR = {'auth/invalid-email':'That email address doesn’t look right.', 'auth/too-many-requests':'Too many tries. Wait a minute and try again.', 'auth/network-request-failed':'Can’t reach the internet. Check your connection.', 'auth/invalid-action-code':'That sign-in link expired or was already used. Send a new one.', 'auth/unauthorized-domain':'Sign-in isn’t set up for this web address yet.', 'auth/account-exists-with-different-credential':'That email already uses another sign-in method. Try Google or an email link.'};
 function authHTML(){
   const m = state.authUI.mode, mark = (document.querySelector('.side .mark') || {outerHTML:''}).outerHTML;
   const top = `<div class="auth-brand">${mark}<div class="wordmark"><b>W<span class="lit">A</span>YF<span class="lit">I</span>NDER</b><small>SOCIAL</small></div></div>`;
+  const home = LIVE ? 'https://wayfindersocial.com' : 'index.html';
+  if (state.auth.loading) return `${top}<h1>One moment</h1><p class="sub">Checking your sign-in…</p>`;
+  if (m === 'blocked') return `${top}<h1>Sign-ins are coming soon</h1><p class="sub">Wayfinder is in a small private test right now. We saved ${esc(state.authUI.msg)} to the waitlist and will email you when it opens.</p><a class="btn primary wide" href="${home}">Back to the website</a><button class="btn link" data-auth="mode" data-v="signin">Use a different account</button>`;
   if (m === 'sent') return `${top}<h1>Check your email</h1><p class="sub">${esc(state.authUI.msg)}</p><button class="btn primary wide" data-auth="mode" data-v="signin">Back to sign in</button>`;
+  if (m === 'link-email') return `${top}<h1>Confirm your email</h1><p class="sub">You opened the sign-in link on a different device. Enter the email you used so we know it’s you.</p>
+    <label class="field">Email<input class="input" id="auEmail" type="email" autocomplete="email"></label><button class="btn primary wide" data-auth="finish">Sign in</button>`;
   if (m === 'reset') return `${top}<h1>Reset your password</h1><p class="sub">We’ll email you a link to set a new one.</p>
     <label class="field">Email<input class="input" id="auEmail" type="email" autocomplete="email" placeholder="you@business.com"></label>
     <button class="btn primary wide" data-auth="reset">Send reset link</button><button class="btn link" data-auth="mode" data-v="signin">Back to sign in</button>`;
   const up = m === 'signup';
+  if (LIVE) return `${top}<h1>${up ? 'Create your account' : 'Welcome back'}</h1><p class="sub">Keep your socials on course.</p>
+    <div class="provs">${PROVIDERS.map(([k, n, g]) => `<button class="prov" data-auth="prov" data-v="${k}"><span class="pg" aria-hidden="true">${g}</span>Continue with ${n}${k === 'google' ? '' : '<span class="soonpill">Soon</span>'}</button>`).join('')}</div>
+    <div class="or"><span>or get a link by email</span></div>
+    <label class="field">Email<input class="input" id="auEmail" type="email" autocomplete="email" placeholder="you@business.com"></label>
+    <button class="btn primary wide" data-auth="magic">Email me a sign-in link</button>
+    <p class="fine">Wayfinder is in a private test, so sign-in is by invite for now. Anyone else joins the waitlist. By continuing you agree to the Terms and Privacy Policy.</p>
+    <p class="center small"><a href="${home}" style="color:var(--muted)">‹ Back to the website</a></p>`;
   return `${top}<h1>${up ? 'Create your account' : 'Welcome back'}</h1><p class="sub">Keep your socials on course.</p>
     <div class="provs">${PROVIDERS.map(([k, n, g]) => `<button class="prov" data-auth="prov" data-v="${k}"><span class="pg" aria-hidden="true">${g}</span>Continue with ${n}</button>`).join('')}</div>
     <div class="or"><span>or use email</span></div>
@@ -2012,7 +2027,7 @@ function authHTML(){
     <div class="spread small"><button class="btn link" data-auth="magic">Email me a sign-in link</button>${up ? '' : `<button class="btn link" data-auth="mode" data-v="reset">Forgot password?</button>`}</div>
     <p class="small center">${up ? 'Already have an account?' : 'New to Wayfinder?'} <button class="btn link" data-auth="mode" data-v="${up ? 'signin' : 'signup'}">${up ? 'Sign in' : 'Create a free account'}</button></p>
     <p class="fine">By continuing you agree to the Terms and Privacy Policy. This is a demo: any option signs you in to a sample business, and nothing posts anywhere.</p>
-    <p class="center small"><a href="index.html" style="color:var(--muted)">‹ Back to the website</a></p>`;
+    <p class="center small"><a href="${home}" style="color:var(--muted)">‹ Back to the website</a></p>`;
 }
 function renderAuth(){
   let el = $('#auth');
@@ -2030,16 +2045,38 @@ function authClick(e){
   const a = b.dataset.auth, v = b.dataset.v, em = ($('#auEmail') || {}).value || '', pw = ($('#auPass') || {}).value || '';
   const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.trim());
   const err = t => { const old = $('#auth .err'); if (old) old.remove(); b.insertAdjacentHTML('beforebegin', `<p class="err" role="alert">${t}</p>`); };
-  if (a === 'mode') { state.authUI.mode = v; renderAuth(); return; }
+  const fail = x => { if (x && x.code === 'auth/popup-closed-by-user') return; err(AUTH_ERR[x && x.code] || 'Something went wrong. Please try again.'); };
+  if (a === 'mode') { state.authUI = {mode:v, msg:''}; renderAuth(); return; }
+  if (LIVE) {
+    if (a === 'prov') { if (v !== 'google') return err('Apple, Microsoft and Facebook sign-in are coming soon. Use Google or an email link for now.'); WF.google().catch(fail); return; }
+    if (a === 'magic') { if (!okEmail) return err('Enter your email first.'); b.disabled = true; WF.sendLink(em.trim()).then(() => { state.authUI = {mode:'sent', msg:`We sent a sign-in link to ${em.trim()}. Open it on this device to sign in.`}; renderAuth(); }).catch(x => { b.disabled = false; fail(x); }); return; }
+    if (a === 'finish') { if (!okEmail) return err('Enter a valid email address.'); WF.finishLinkWith(em.trim()).catch(fail); return; }
+    if (a === 'reset') { if (!okEmail) return err('Enter a valid email address.'); WF.reset(em.trim()).then(() => { state.authUI = {mode:'sent', msg:`If ${em.trim()} has an account, a reset link is on its way.`}; renderAuth(); }).catch(fail); return; }
+    return;
+  }
   if (a === 'prov') { signIn(PROVIDERS.find(p => p[0] === v)[1], 'demo@wayfindersocial.com'); return; }
   if (a === 'email') { if (!okEmail) return err('Enter a valid email address.'); if (state.authUI.mode === 'signup' && pw.length < 8) return err('Use at least 8 characters for your password.'); if (!pw) return err('Enter your password.'); signIn('email', em.trim()); return; }
   if (a === 'magic') { if (!okEmail) return err('Enter your email first, then tap this again.'); state.authUI = {mode:'sent', msg:`We sent a sign-in link to ${em.trim()}. It works for 1 hour.`}; renderAuth(); return; }
   if (a === 'reset') { if (!okEmail) return err('Enter a valid email address.'); state.authUI = {mode:'sent', msg:`If ${em.trim()} has an account, a reset link is on its way.`}; renderAuth(); return; }
 }
+if (LIVE) {
+  WF.finishLink().then(r => { if (r === 'need-email') { state.auth = {signedIn:false}; state.authUI = {mode:'link-email', msg:''}; renderAuth(); } }).catch(() => { state.authUI = {mode:'signin', msg:''}; renderAuth(); });
+  WF.onUser(async u => {
+    if (!u) { state.auth = {signedIn:false}; renderAuth(); return; }
+    state.auth = {signedIn:false, loading:true}; renderAuth();
+    try {
+      const r = await WF.bootstrap();
+      if (!r.allowed) { state.authUI = {mode:'blocked', msg:u.email || 'your email'}; state.auth = {signedIn:false}; await WF.signOut(); renderAuth(); return; }
+      const via = (u.providerData[0] || {}).providerId === 'google.com' ? 'Google' : 'email';
+      state.auth = {signedIn:true, via, email:u.email, admin:r.admin}; state.authUI = {mode:'signin', msg:''};
+      renderAuth(); render();
+    } catch (x) { state.auth = {signedIn:false}; state.authUI = {mode:'signin', msg:''}; renderAuth(); toast('Couldn’t reach Wayfinder. Please try again.'); }
+  });
+}
 
 /* ---------- Bridge: founder data ---------- */
 const FOUNDER_EMAILS = ['neonamagashi@gmail.com'];
-const isFounder = () => !!state.auth.signedIn && FOUNDER_EMAILS.includes(String(state.auth.email || '').toLowerCase());
+const isFounder = () => !!state.auth.signedIn && (LIVE ? !!state.auth.admin : FOUNDER_EMAILS.includes(String(state.auth.email || '').toLowerCase()));
 state.bridge = {tab:'overview'};
 const BR_MONTHS = (() => { const out = [], d = new Date(); d.setDate(1); for (let i = 11; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.toLocaleDateString('en-US', {month:'short', year:'2-digit'})); } return out; })();
 const BR = (() => {
@@ -2103,8 +2140,8 @@ function queueItem(q){
 }
 
 VIEWS.bridge = () => {
-  const B = state.bridge, tabs = seg([['overview', 'Overview'], ['traffic', 'Traffic'], ['socials', 'Our socials'], ['house', 'House content']], B.tab, 'br-tab');
-  return head('Bridge', `Everything about Wayfinder itself, in one place. Only ${esc(FOUNDER_EMAILS[0])} can see this page.`, tabs) + (({overview:brOverview, traffic:brTraffic, socials:brSocials, house:brHouse})[B.tab])();
+  const B = state.bridge, tabs = seg([['overview', 'Overview'], ['traffic', 'Traffic'], ['socials', 'Our socials'], ['house', 'House content'], ['access', 'Access']], B.tab, 'br-tab');
+  return head('Bridge', `Everything about Wayfinder itself, in one place. Only ${esc(FOUNDER_EMAILS[0])} can see this page.`, tabs) + (({overview:brOverview, traffic:brTraffic, socials:brSocials, house:brHouse, access:brAccess})[B.tab])();
 };
 function brOverview(){
   const n = BR.paying.at(-1), m = BR.mrr.at(-1), pm = BR.mrr.at(-2), cost = BR.costs.reduce((t, c) => t + c[1], 0), margin = (m - cost) / m * 100;
@@ -2183,15 +2220,45 @@ function brHouse(){
         ${H.done.length ? `<h3 style="margin:14px 0 6px">Approved today</h3><div class="divide">${H.done.map(q => `<div class="spread small" style="padding:8px 0"><span class="clamp">${esc(q.t)}</span><span class="tag green">Scheduled</span></div>`).join('')}</div>` : ''}</div>
     </div>`;
 }
+state.access = LIVE ? {loaded:false, allow:[], open:false, waitlist:[]} : {loaded:true, sample:true, allow:['tester.one@example.com', 'tester.two@example.com'], open:false, waitlist:[{email:'curious.owner@example.com', at:Date.now() - 2 * DAY}, {email:'bakery.hello@example.com', at:Date.now() - 5 * DAY}]};
+function loadAccess(){
+  if (!LIVE || state.access.busy) return;
+  state.access.busy = true;
+  WF.call('getAccess').then(d => { Object.assign(state.access, d, {loaded:true, busy:false, err:''}); if (state.view === 'bridge') render(); })
+    .catch(() => { Object.assign(state.access, {loaded:true, busy:false, err:'Couldn’t load the access list. Only the admin account can see it.'}); if (state.view === 'bridge') render(); });
+}
+function saveAccess(){
+  render();
+  if (!LIVE) { toast('Saved (demo)'); return; }
+  WF.call('setAccess', {allow:state.access.allow, open:state.access.open}).then(d => { Object.assign(state.access, d); render(); toast('Access updated'); }).catch(() => toast('Couldn’t save. Try again.'));
+}
+function brAccess(){
+  const A = state.access;
+  if (!A.loaded) return `<div class="card"><div class="empty">Loading the access list…</div></div>`;
+  return `${A.err ? `<p class="err" role="alert" style="color:var(--red);margin-bottom:12px">${esc(A.err)}</p>` : ''}
+  <div class="grid g2">
+    <div class="card"><div class="card-h"><div><h2>Who can sign in${info('During the private test, only these people get in. Everyone else sees “Sign-ins are coming soon” and joins the waitlist. You can always sign in.')}</h2><p class="small" style="margin-top:4px">${A.open ? 'Open to everyone. Anyone can create a free account.' : 'Private test. Invite only.'}</p></div>${sw(A.open, 'acc-open', 'aria-label="Open sign-ups to everyone"')}</div>
+      <div class="row" style="flex-wrap:nowrap"><input class="input" id="accEmail" type="email" placeholder="tester@example.com" aria-label="Email to invite" style="flex:1;min-width:0"><button class="btn primary" data-a="acc-add">Add</button></div>
+      <div class="divide" style="margin-top:10px">${A.allow.length ? A.allow.map(e => `<div class="spread" style="padding:10px 0"><span style="overflow-wrap:anywhere">${esc(e)}</span><button class="btn link danger" data-a="acc-del" data-e="${esc(e)}">Remove</button></div>`).join('') : '<div class="empty">No testers yet. Add their email above. They sign in with Google or an email link.</div>'}</div>
+      <p class="small" style="margin-top:10px">${esc(FOUNDER_EMAILS[0])} always has access.</p></div>
+    <div class="card"><div class="card-h"><div><h2>Waitlist</h2><p class="small" style="margin-top:4px">People who tried to sign in. Newest first.</p></div><span class="tag">${A.waitlist.length}</span></div>
+      <div class="divide">${A.waitlist.length ? A.waitlist.map(w => `<div class="spread" style="padding:10px 0;gap:10px"><span style="min-width:0;overflow-wrap:anywhere">${esc(w.email)}<br><span class="small">${w.at ? when(w.at) : ''}</span></span>${A.allow.includes(w.email) ? '<span class="tag green">Invited</span>' : `<button class="btn sm" data-a="acc-invite" data-e="${esc(w.email)}">Let in</button>`}</div>`).join('') : '<div class="empty">No one yet.</div>'}</div></div>
+  </div>${A.sample ? '<p class="small" style="margin-top:10px">Sample list. The live app shows your real testers and waitlist.</p>' : ''}`;
+}
 function bridgeAction(a, el, id, k, v){
-  if (a === 'br-tab') { state.bridge.tab = v; render(); return true; }
+  if (a === 'br-tab') { state.bridge.tab = v; if (v === 'access') loadAccess(); render(); return true; }
   if (a === 'house-on') { const s = state.house.streams[k]; s.on = !s.on; render(); toast(`${s.name} ${s.on ? 'underway' : 'anchored'}`); return true; }
   if (a === 'house-ok' || a === 'house-skip') {
     const q = state.house.queue.find(x => x.id === id); state.house.queue = state.house.queue.filter(x => x.id !== id);
     if (a === 'house-ok') { state.house.done.push(q); if (q.s === 'news') state.house.mix[q.lean]++; if (q.s === 'tips') state.house.kinds[q.kind]++; }
     render(); toast(a === 'house-ok' ? 'Approved. It goes out in the next house slot.' : 'Skipped'); return true;
   }
-  if (a === 'signout') { state.auth = {signedIn:false}; authSave(null); state.authUI = {mode:'signin', msg:''}; renderAuth(); return true; }
+  if (a === 'signout') { state.authUI = {mode:'signin', msg:''}; if (LIVE) { WF.signOut(); return true; } state.auth = {signedIn:false}; authSave(null); renderAuth(); return true; }
+  if (a === 'plan' && LIVE && v !== 'free') { toast('Paid plans open soon. Everything is free during the private test.'); return true; }
+  if (a === 'acc-open') { state.access.open = !state.access.open; saveAccess(); return true; }
+  if (a === 'acc-add') { const i = $('#accEmail'), e = (i.value || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('Enter a valid email address.'); return true; } if (!state.access.allow.includes(e)) state.access.allow.push(e); saveAccess(); return true; }
+  if (a === 'acc-del') { state.access.allow = state.access.allow.filter(x => x !== el.dataset.e); saveAccess(); return true; }
+  if (a === 'acc-invite') { const e = el.dataset.e; if (!state.access.allow.includes(e)) state.access.allow.push(e); saveAccess(); return true; }
   return false;
 }
 

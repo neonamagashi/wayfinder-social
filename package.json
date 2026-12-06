@@ -1,0 +1,11 @@
+{
+  "name": "wayfinder-social",
+  "private": true,
+  "scripts": {
+    "build": "esbuild tools/fb-entry.js --bundle --minify --format=iife --target=es2020 --outfile=app/fb.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "firebase": "13.4.0"
+  }
+}
