@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfinder Social</title>
+<meta name="description" content="AI posting for small businesses. Wayfinder drafts, checks and schedules your social posts, and catches mistakes before your customers do.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20260%20260%22%3E%3Crect%20width%3D%22260%22%20height%3D%22260%22%20rx%3D%2258%22%20fill%3D%22%2312213B%22/%3E%3Cpath%20d%3D%22M117%2039A92%2092%200%201%200%20143%2039%22%20fill%3D%22none%22%20stroke%3D%22%23C9D3E3%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%228%22/%3E%3Cpath%20d%3D%22M60%20104L96%20180L130%20124L164%20180L200%20104%22%20fill%3D%22none%22%20stroke%3D%22%23F4F1EA%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22124%22%20r%3D%2216%22%20fill%3D%22%23F1C35E%22/%3E%3Cpath%20d%3D%22M130%2014L138%2034L158%2042L138%2050L130%2070L122%2050L102%2042L122%2034Z%22%20fill%3D%22%23F1C35E%22/%3E%3C/svg%3E">
+<link rel="canonical" href="https://wayfindersocial.com/">
+<meta property="og:title" content="Wayfinder Social">
+<meta property="og:description" content="AI posting for small businesses. Keep your socials on course.">
+<meta property="og:url" content="https://wayfindersocial.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081226">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#081226;--bg2:#0C1A33;--card:#102040;--line:rgba(201,211,227,.14);--ink:#F4F1EA;--muted:#B4BFD0;--faint:#8794AB;--gold:#F1C35E;--gold2:#D9A23C;--green:#4CD38A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:600}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,104px)}
+.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.06)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.gold{background:linear-gradient(180deg,#F6D27A,var(--gold2));color:#1A1306;border:0;box-shadow:0 0 26px -6px rgba(241,195,94,.55)}
+.btn.gold:hover{filter:brightness(1.05)}
+.wm{font-family:Michroma,sans-serif;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}
+.wm b{font-weight:400;letter-spacing:.08em}
+.wm small{letter-spacing:.62em;color:var(--muted)}
+.lit{background:linear-gradient(180deg,#FFE9A8,#F1C35E 48%,#C98F2E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 9px rgba(255,255,255,.45))}
+.mono{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E9EEF6;color:#0A1426;font:700 10px/1 Inter,sans-serif;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(8,18,38,.86);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand svg{width:38px;height:38px;border-radius:9px;flex:none}
+.brand .wm b{font-size:16px}
+.brand .wm small{font-size:7px;margin:5px 0 0 7px}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--muted)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--ink)}
+.top .acts{display:flex;gap:10px;align-items:center}
+@media (max-width:900px){.links{display:none}.top .acts{margin-left:auto}}
+@media (max-width:420px){.top .acts .gold{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Wayfinder Social home"><svg viewBox="0 0 260 260" aria-hidden="true"><use href="#wfmark"/></svg><span class="wm"><b>W<span class="lit">A</span>YF<span class="lit">I</span>NDER</b><small>SOCIAL</small></span></a>
+    <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+    <div class="acts" id="acts"><a class="btn" href="app.html#signin">Sign in</a><a class="btn gold" href="app.html#signup">Start free</a></div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#050B18 0%,#0A1630 58%,#10264D 80%,#0A1A36 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:clamp(48px,7vw,96px) clamp(90px,10vw,140px)}
+.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:600}
+.hero .lead{margin-top:20px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .note{margin-top:14px;font-size:14px;color:var(--faint)}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.scene{position:relative;min-height:420px}
+.app{position:relative;margin-left:auto;max-width:440px;background:rgba(16,32,64,.94);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);display:grid;gap:14px}
+.app .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.app .helm{background:#16294C;border-radius:16px;padding:14px 16px;display:grid;gap:4px}
+.app .helm b{font-family:Sora,sans-serif;font-size:18px}
+.app .tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(76,211,138,.14);color:var(--green);white-space:nowrap}
+.app .sw{width:42px;height:26px;border-radius:99px;background:var(--green);position:relative;flex:none}
+.app .sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.post{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.post time{font-size:13px;color:var(--muted);white-space:nowrap;min-width:64px}
+.post p{font-size:14px;line-height:1.45}
+.post .m{display:flex;gap:4px;margin-top:6px}
+.fix{display:flex;gap:10px;align-items:center;background:rgba(241,195,94,.12);border:1px solid rgba(241,195,94,.35);border-radius:14px;padding:10px 12px;font-size:13.5px}
+.fix s{color:var(--faint)}
+.fix b{color:var(--gold)}
+.tw{animation:tw var(--d,3s) ease-in-out var(--l,0s) infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.meteor{animation:fall 1.3s ease-out forwards}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}12%{opacity:1}100%{transform:translate(-420px,210px);opacity:0}}
+.hero .sample{position:absolute;right:max(5vw,16px);bottom:16px;font-size:12px;color:var(--faint)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.app{margin:0 auto}.scene{min-height:0}}
+</style>
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="sky" id="sky" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 760"></svg>
+  <div class="wrap">
+    <div>
+      <h1 id="hero-title">Keep your socials on course.</h1>
+      <p class="lead">Wayfinder writes your posts in your voice, catches the typos before your customers do, and posts them at the times your audience actually shows up. You stay in charge of every word.</p>
+      <div class="cta"><a class="btn gold" href="app.html#signup">Start free</a><a class="btn" href="#how">See how it works</a></div>
+      <p class="note">Free plan, no card. Paid plans from $9 a month.</p>
+    </div>
+    <div class="scene">
+      <div class="app" role="img" aria-label="The Wayfinder app: Helm is underway with about 5 posts a week, two posts are scheduled, and the mistake checker fixed a typo.">
+        <div class="helm"><div class="row"><b>Helm</b><span class="sw"></span></div><div class="row"><span style="color:var(--muted);font-size:14px">Underway · about 5 posts a week</span><span class="tag">Smart time on</span></div></div>
+        <div class="fix"><span class="mono" style="background:var(--gold)">✓</span><span>Mistake checker: <s>wut</s> → <b>what</b>, and “$1500” now matches your other prices.</span></div>
+        <div>
+          <div class="post"><time>Tue 6:40p</time><div><p>Before and after: a storm-damaged roof to new architectural shingles in two days.</p><div class="m"><span class="mono">f</span><span class="mono">IG</span></div></div></div>
+          <div class="post"><time>Thu 12:15p</time><div><p>Spring is booking fast. Free estimates all month. Link in bio.</p><div class="m"><span class="mono">f</span><span class="mono">G</span><span class="mono">in</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="sample">Example business shown</span>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px;align-content:start}
+.step svg{width:56px;height:56px}
+.step p{color:var(--muted)}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">Set it up once. Steer when you want.</h2>
+    <p class="lead" style="margin-top:14px">Most owners are posting within ten minutes of signing up.</p>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16294C"/><path d="M18 30a6 6 0 0 1 0-8l4-4a6 6 0 0 1 8 0M38 26a6 6 0 0 1 0 8l-4 4a6 6 0 0 1-8 0M24 32l8-8" fill="none" stroke="#F1C35E" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Connect your accounts</h3><p>Facebook, Instagram, LinkedIn, Google Business, X and more. Pick a starter kit for your kind of business and your brand voice is set.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16294C"/><path d="M18 38l3-10 14-14 7 7-14 14z" fill="none" stroke="#F1C35E" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 18l7 7" stroke="#F1C35E" stroke-width="2.6"/></svg><h3>Draft in your voice</h3><p>Type one line about a job, a product or a deal. Wayfinder writes a version for each platform and flags typos, wrong prices and missing links.</p></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#16294C"/><circle cx="28" cy="28" r="13" fill="none" stroke="#C9D3E3" stroke-width="2" opacity=".6"/><path d="M28 14l3 11 11 3-11 3-3 11-3-11-11-3 11-3z" fill="#F1C35E"/></svg><h3>Set Helm underway</h3><p>Helm posts on your rhythm and learns when your audience is listening. Approve each post, or let it run. Anchor it any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:44px}
+.f{background:var(--bg2);padding:28px;display:grid;gap:10px;align-content:start}
+.f p{color:var(--muted);font-size:15.5px}
+.f .k{font-size:13px;color:var(--gold);font-weight:600}
+@media (max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="features" aria-labelledby="feat-title">
+  <div class="wrap">
+    <h2 id="feat-title">Everything a small business needs to show up online</h2>
+    <div class="fgrid">
+      <div class="f"><span class="k">Studio</span><h3>AI drafts that sound like you</h3><p>Your brand kit, services and products go into every draft. Rewrite, shorten or make it friendlier in a tap.</p></div>
+      <div class="f"><span class="k">Mistake checker</span><h3>Catches what tired eyes miss</h3><p>Typos, the wrong currency, a price that doesn’t match, a missing link or a banned claim. Fix it in one tap before it goes live.</p></div>
+      <div class="f"><span class="k">Helm and Smart Auto-Post</span><h3>Posts at the right time</h3><p>Set how often each platform posts. Smart Auto-Post learns which days and times work best for each kind of post.</p></div>
+      <div class="f"><span class="k">Calendar</span><h3>See the whole month</h3><p>Posts, open slots and your own events in one calendar. Syncs with Google Calendar and Outlook.</p></div>
+      <div class="f"><span class="k">Results</span><h3>Know what’s working</h3><p>Reach, engagement, clicks and new followers by post and platform, plus your top comments with one-tap replies.</p></div>
+      <div class="f"><span class="k">Team and chats</span><h3>Bring your people</h3><p>Invite managers and viewers for free, choose exactly what each can do, and talk it over in built-in chats.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.safety .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.calm{position:relative;padding:clamp(24px,3vw,36px);border-radius:26px;background:radial-gradient(120% 90% at 0% 0%,rgba(241,195,94,.10),transparent 60%),rgba(22,41,76,.42);border:1px solid rgba(201,211,227,.10)}
+.nets{display:grid;gap:14px}
+.net{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.net b{font-family:Sora,sans-serif;font-size:17px}
+.net p{color:var(--muted);font-size:15px;margin-top:2px}
+.net i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(241,195,94,.14);color:var(--gold);font-style:normal;font-weight:700}
+@media (max-width:860px){.safety .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band safety" aria-labelledby="safe-title">
+  <div class="wrap">
+    <div class="calm"><h2 id="safe-title">AI does the heavy lifting. You keep the wheel.</h2><p class="lead" style="margin-top:16px">Wayfinder is built on a simple idea: people and AI do their best work together. Nothing important happens without a way to check it or take it back.</p></div>
+    <div class="nets">
+      <div class="net"><i>1</i><div><b>One-minute undo</b><p>Every post waits a minute before it goes out, so you can pull it back.</p></div></div>
+      <div class="net"><i>✓</i><div><b>Approve first, if you like</b><p>Have Helm save drafts for your OK instead of posting on its own.</p></div></div>
+      <div class="net"><i>?</i><div><b>Practice mode</b><p>Try everything with a sample business. Nothing posts anywhere.</p></div></div>
+      <div class="net"><i>$</i><div><b>No surprise bills</b><p>Plans have hard limits. Paid extras, like X posting, ask you first and stay under the cap you set.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pricing{background:var(--bg2)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.toggle{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.toggle button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.toggle em{font-style:normal;color:var(--green);font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.tier{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.tier ul{flex:1;align-content:start}
+.tier .btn{margin-top:auto}
+.tier.best{border-color:rgba(241,195,94,.6);box-shadow:0 0 0 1px rgba(241,195,94,.35) inset}
+.tier .nm{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tier .nm span{font-size:12px;font-weight:600;color:#1A1306;background:var(--gold);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.price{font-family:Sora,sans-serif;font-size:40px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.price small{font:500 15px Inter,sans-serif;color:var(--muted);letter-spacing:0}
+.tier .sub{font-size:13.5px;color:var(--faint);min-height:20px}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.tier li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.tier li::before{content:"✓";color:var(--green);font-weight:700}
+.tier .btn{width:100%}
+.addons{margin-top:28px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.addons h3{padding:18px 22px;border-bottom:1px solid var(--line);font-size:17px}
+.addons dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.addons div{padding:18px 22px;border-right:1px solid var(--line)}
+.addons div:last-child{border-right:0}
+.addons dt{font-weight:600}
+.addons dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+@media (max-width:1040px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.addons dl{grid-template-columns:repeat(2,minmax(0,1fr))}.addons div:nth-child(2n){border-right:0}.addons div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:600px){.tiers,.addons dl{grid-template-columns:minmax(0,1fr)}.addons div{border-right:0;border-bottom:1px solid var(--line)}.addons div:last-child{border-bottom:0}}
+</style>
+<section class="band pricing" id="pricing" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="ph"><div><h2 id="price-title">Simple plans. Cancel any time.</h2><p class="lead" style="margin-top:12px">Start free. Upgrade when you want Wayfinder to post for you.</p></div>
+      <div class="toggle" role="group" aria-label="Billing period"><button id="bm" aria-pressed="true">Monthly</button><button id="by" aria-pressed="false">Yearly <em>2 months free</em></button></div></div>
+    <div class="tiers" id="tiers"></div>
+    <div class="addons"><h3>Add-ons and extras</h3><dl>
+      <div><dt>X posting</dt><dd>$4 a month with 100 posts, then 3¢ each. Posts with a link are 30¢. Pro and Business.</dd></div>
+      <div><dt>Extra brands</dt><dd>$10 a month each on Business, beyond the 3 included.</dd></div>
+      <div><dt>AI image pack</dt><dd>$5 for 50 images.</dd></div>
+      <div><dt>Team and chats</dt><dd>Free on every plan. Invite managers and viewers.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-family:Sora,sans-serif;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+@media (max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<section class="band faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions owners ask</h2>
+    <div>
+      <details open><summary>Will Wayfinder post without asking me?</summary><p>Only if you want it to. On the Free plan you copy and post yourself. On paid plans you choose: approve every post, or set Helm underway and let it post on your rhythm. Every post still waits one minute so you can undo it.</p></details>
+      <details><summary>Which platforms does it work with?</summary><p>Facebook, Instagram, LinkedIn, Google Business Profile and X, with TikTok and more on the way. X posting is a paid add-on because X charges for every post.</p></details>
+      <details><summary>Do I need to know anything about AI?</summary><p>No. Type a sentence about what happened today and Wayfinder handles the rest. If you’re curious, follow Wayfinder’s own accounts for plain-English AI news and tips.</p></details>
+      <details><summary>What happens to my data?</summary><p>Your posts, photos and brand kit belong to you. Wayfinder never sees your social media passwords, and you can export your data or delete your account at any time.</p></details>
+      <details><summary>Can my team help?</summary><p>Yes. Invite managers and viewers for free. You choose what each person can do, and you can remove anyone instantly.</p></details>
+      <details><summary>Can I cancel?</summary><p>Any time, from Settings. Your plan runs to the end of the period you paid for, then drops to Free. Nothing is deleted unless you ask.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.close{position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,var(--bg) 0%,#0E2246 100%)}
+.close .wrap{position:relative;display:grid;justify-items:center;gap:18px}
+.close h2{max-width:20ch}
+</style>
+<section class="band close" aria-labelledby="close-title">
+  <div class="wrap">
+    <svg width="64" height="64" viewBox="0 0 260 260" aria-hidden="true"><use href="#wfmark"/></svg>
+    <h2 id="close-title">Your next post can be ready in two minutes.</h2>
+    <p class="lead">Free plan, no card needed.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn gold" href="app.html#signup">Create your free account</a><a class="btn" href="app.html#signin">Sign in</a></div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);background:#060E1E;padding-block:48px 32px;font-size:14.5px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{margin:0 0 12px;font:600 14px Inter,sans-serif;color:var(--ink)}
+.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;color:var(--muted)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink);text-decoration:underline}
+.soon{font-size:11.5px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.foot .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--faint);font-size:13px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+@media (max-width:860px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .about{grid-column:1/-1}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about"><a class="brand" href="#" aria-label="Wayfinder Social home"><svg viewBox="0 0 260 260" aria-hidden="true"><use href="#wfmark"/></svg><span class="wm"><b>W<span class="lit">A</span>YF<span class="lit">I</span>NDER</b><small>SOCIAL</small></span></a><p style="color:var(--muted);margin-top:14px;max-width:34ch">AI posting for small businesses. Keep your socials on course.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="app.html#signin">Sign in</a></li><li><a href="app.html#signup">Create an account</a></li></ul></div>
+    <div><h4>Also from us</h4><ul><li><span>Perennial</span><span class="soon">Soon</span></li><li><span>Help center</span><span class="soon">Soon</span></li></ul></div>
+    <div><h4>Legal</h4><ul><li><span>Privacy policy</span><span class="soon">Soon</span></li><li><span>Terms of service</span><span class="soon">Soon</span></li><li><span>Delete your account</span><span class="soon">Soon</span></li></ul></div>
+    <div class="base"><span>© 2026 Wayfinder Social</span><span>Contact: neonamagashi@gmail.com</span></div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wfmark" viewBox="0 0 260 260"><defs><linearGradient id="wfbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15284A"/><stop offset="1" stop-color="#081020"/></linearGradient><radialGradient id="wfhalo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="wfgold" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#F4C966"/><stop offset="1" stop-color="#C98F2E"/></radialGradient></defs><rect width="260" height="260" rx="58" fill="url(#wfbg)"/><path d="M117 39A92 92 0 1 0 143 39" fill="none" stroke="rgba(201,211,227,.3)" stroke-width="2"/><path d="M147.9 39.8L147.0 44.7M165.2 45.0L163.3 49.6M181.1 53.5L178.3 57.7M195.1 64.9L189.4 70.6M206.5 78.9L202.3 81.7M215.0 94.8L210.4 96.7M220.2 112.1L215.3 113.0M222.0 130.0L214.0 130.0M220.2 147.9L215.3 147.0M215.0 165.2L210.4 163.3M206.5 181.1L202.3 178.3M195.1 195.1L189.4 189.4M181.1 206.5L178.3 202.3M165.2 215.0L163.3 210.4M147.9 220.2L147.0 215.3M130.0 222.0L130.0 214.0M112.1 220.2L113.0 215.3M94.8 215.0L96.7 210.4M78.9 206.5L81.7 202.3M64.9 195.1L70.6 189.4M53.5 181.1L57.7 178.3M45.0 165.2L49.6 163.3M39.8 147.9L44.7 147.0M38.0 130.0L46.0 130.0M39.8 112.1L44.7 113.0M45.0 94.8L49.6 96.7M53.5 78.9L57.7 81.7M64.9 64.9L70.6 70.6M78.9 53.5L81.7 57.7M94.8 45.0L96.7 49.6M112.1 39.8L113.0 44.7" stroke="#C9D3E3" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M64 108L96 176L130 124L164 176L196 108" fill="none" stroke="#F4F1EA" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#F4F1EA"><circle cx="64" cy="108" r="7"/><circle cx="96" cy="176" r="7"/><circle cx="164" cy="176" r="7"/><circle cx="196" cy="108" r="7"/></g><circle cx="130" cy="124" r="26" fill="url(#wfhalo)"/><circle cx="130" cy="124" r="10" fill="url(#wfgold)"/><path d="M130 113V66" stroke="#F1C35E" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".7"/><circle cx="130" cy="40" r="30" fill="url(#wfhalo)"/><path d="M130 22L135 35L148 40L135 45L130 58L125 45L112 40L125 35Z" fill="url(#wfgold)"/></symbol></defs></svg>
+<script>
+{
+  const plans = [
+    {k:'Free', m:0, y:0, sub:'Drafts only', f:['15 AI drafts a month', 'Mistake checker', 'Calendar', 'Copy and post yourself', 'This month’s results'], cta:'Start free'},
+    {k:'Starter', m:9, y:90, sub:'For one brand getting started', f:['1 brand, 2 accounts', '50 AI drafts a month', 'Auto-post with one-minute undo', 'Monthly results'], cta:'Choose Starter'},
+    {k:'Pro', m:19, y:190, best:true, sub:'14-day free trial', f:['6 accounts', '150 AI drafts a month', 'Posting rhythm per platform', 'Smart Auto-Post and best times', 'Results by quarter and year', 'X add-on available'], cta:'Try Pro free'},
+    {k:'Business', m:59, y:590, sub:'For busy teams and multiple brands', f:['15 accounts, 3 brands', '500 AI drafts with the advanced writer', 'All-time results and comparisons', 'CSV export and monthly report', 'More brands $10 a month each'], cta:'Choose Business'}
+  ];
+  const tiers = document.getElementById('tiers'), bm = document.getElementById('bm'), by = document.getElementById('by');
+  const draw = yearly => {
+    bm.setAttribute('aria-pressed', !yearly); by.setAttribute('aria-pressed', yearly);
+    tiers.innerHTML = plans.map(p => `<div class="tier ${p.best ? 'best' : ''}"><div class="nm"><h3>${p.k}</h3>${p.best ? '<span>Most popular</span>' : ''}</div>
+      <div class="price">$${yearly ? p.y : p.m}<small> / ${yearly ? 'year' : 'month'}</small></div><p class="sub">${yearly && p.m ? `$${(p.y / 12).toFixed(2)} a month, billed yearly` : p.sub}</p>
+      <ul>${p.f.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn ${p.best ? 'gold' : ''}" href="app.html#signup">${p.cta}</a></div>`).join('');
+    try { localStorage.setItem('wf-billing', yearly ? 'y' : 'm'); } catch (e) {}
+  };
+  let saved = 'm'; try { saved = localStorage.getItem('wf-billing') || 'm'; } catch (e) {}
+  bm.addEventListener('click', () => draw(false)); by.addEventListener('click', () => draw(true)); draw(saved === 'y');
+
+  const sky = document.getElementById('sky');
+  let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({length:120}, (_, i) => { const tw = i % 4 === 0; return `<circle ${tw ? `class="tw" style="--d:${(2 + rnd() * 3).toFixed(1)}s;--l:${(-rnd() * 4).toFixed(1)}s"` : ''} cx="${(rnd() * 1440).toFixed(0)}" cy="${(rnd() * 470).toFixed(0)}" r="${(.5 + rnd() * (tw ? 1.6 : 1.2)).toFixed(1)}" opacity="${(.3 + rnd() * .6).toFixed(2)}"/>`; }).join('');
+  const wave = (y, a, o) => `<path d="M0 ${y} ${Array.from({length:13}, (_, i) => `Q${i * 120 + 60} ${y - a} ${i * 120 + 120} ${y}`).join(' ')}" fill="none" stroke="#C9D3E3" stroke-opacity="${o}" stroke-width="1.5"/>`;
+  sky.innerHTML = `<defs><radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="trail" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient><linearGradient id="refl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F1C35E" stop-opacity=".45"/><stop offset="1" stop-color="#F1C35E" stop-opacity="0"/></linearGradient></defs>
+    <g fill="#C9D3E3">${stars}</g>
+    <path d="M1066 210V128" stroke="#F1C35E" stroke-width="1.5" stroke-dasharray="2 7" opacity=".7"/>
+    <circle cx="1066" cy="96" r="34" fill="url(#halo)"/><path d="M1066 70l6 20 20 6-20 6-6 20-6-20-20-6 20-6z" fill="#FFE9A8"/>
+    <path d="M0 610 ${Array.from({length:13}, (_, i) => `Q${i * 120 + 60} 588 ${i * 120 + 120} 610`).join(' ')} L1440 760 L0 760Z" fill="#10234A" fill-opacity=".75"/>
+    ${wave(610, 22, .25)}${wave(652, 18, .14)}${wave(696, 14, .08)}
+    <rect x="1046" y="616" width="40" height="144" fill="url(#refl)"/><g id="meteors"></g>`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const meteors = document.getElementById('meteors');
+  const launch = () => {
+    if (!still.matches && !document.hidden) {
+      const x = 500 + Math.random() * 900, y = 20 + Math.random() * 220, len = 90 + Math.random() * 80;
+      meteors.insertAdjacentHTML('beforeend', `<g class="meteor"><line x1="${x}" y1="${y}" x2="${x + len}" y2="${y - len / 2}" stroke="url(#trail)" stroke-width="1.6" stroke-linecap="round" transform="rotate(0)"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/></g>`);
+      const g = meteors.lastElementChild; g.addEventListener('animationend', () => g.remove());
+    }
+    setTimeout(launch, 3500 + Math.random() * 6500);
+  };
+  setTimeout(launch, 1800);
+  const acts = document.getElementById('acts');
+  const drawActs = () => { let a = null; try { a = JSON.parse(localStorage.getItem('wf-auth') || 'null'); } catch (e) {}
+    acts.innerHTML = a && a.signedIn ? `<a class="btn gold" href="app.html">Open Wayfinder</a><button class="btn" id="out">Sign out</button>` : `<a class="btn" href="app.html#signin">Sign in</a><a class="btn gold" href="app.html#signup">Start free</a>`;
+    const o = document.getElementById('out'); if (o) o.addEventListener('click', () => { try { localStorage.removeItem('wf-auth'); } catch (e) {} drawActs(); }); };
+  drawActs(); addEventListener('storage', drawActs);
+}
+</script>
+</body>
+</html>
