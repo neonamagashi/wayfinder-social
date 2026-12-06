@@ -397,7 +397,7 @@ table.t tr.click:hover td{background:var(--fill-2)}
 .kv span{font-size:12px;color:var(--muted)}
 @media (max-width:560px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--pill);color:var(--pill-fg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;z-index:60;max-width:calc(100% - 32px)}
-@media (prefers-reduced-motion:no-preference){.card,.day{animation:in .22s ease both}@keyframes in{from{opacity:.5;transform:translateY(3px)}}}
+@media (prefers-reduced-motion:no-preference){.enter .card,.enter .day{animation:in .22s ease both}@keyframes in{from{opacity:.5;transform:translateY(3px)}}}
 
 /* ---------- Matte glass ---------- */
 .app{position:relative;z-index:1}
@@ -2719,6 +2719,8 @@ function render(){
   document.documentElement.setAttribute('data-role', role());
   renderNav();
   hideTip();
+  const m = $('#main'), key = state.view + '|' + (state.bridge ? state.bridge.tab : '');
+  if (key !== render.last) { render.last = key; m.classList.add('enter'); clearTimeout(render.t); render.t = setTimeout(() => m.classList.remove('enter'), 400); }
   $('#main').innerHTML = (state.auth && state.auth.signedIn ? `<div class="acctbar"><span>Signed in as <b>${esc(state.auth.email || '')}</b></span><button class="btn sm" data-a="signout">Sign out</button></div>` : '') + (state.as ? `<div class="practice"><span><b>Previewing as ${esc(me().name)}</b> · ${ROLE_NAME[role()]}. This is exactly what they can see and do.</span><button class="btn sm" data-a="preview-exit">Exit preview</button></div>` : '') + (state.practice ? `<div class="practice"><span><b>Practice mode</b> · sample business, nothing is really posted ${info('A safe copy to try every feature. Your real brand, accounts and posts come back when you exit.')}</span><button class="btn sm" data-a="practice-exit">Exit practice</button></div>` : '') + VIEWS[state.view]();
   if (state.view === 'results') wireChart();
   if (state.view === 'chats') scrollChat();
